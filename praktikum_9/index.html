@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Praktikum 09: studio scene 3D Blender dengan modeling, UV, tekstur PBR, pencahayaan, kamera, dan panduan render.">
-  <title>Praktikum 09 — Blender Scene, Camera &amp; Lighting</title>
+  <meta name="description" content="Praktikum 09: penjelasan pemodelan, pemetaan UV, material PBR, komposisi, pencahayaan, kamera, dan perenderan adegan 3D Blender.">
+  <title>Praktikum 09 — Adegan 3D Blender, Kamera, dan Pencahayaan</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./guide.css">
 </head>
 <body>
   <div class="app-shell">
     <nav class="top-nav">
       <a href="../index.html" class="brand"><span class="brand-mark">G</span> Grafika<span>Komputer</span></a>
       <div class="nav-links">
-        <a href="../index.html">Home</a>
+        <a href="../index.html">Beranda</a>
         <a href="../halaman_awal/halaman_praktikum.html" class="active">Praktikum</a>
         <a href="../halaman_awal/kontak_kami.html">Kontak Kami</a>
       </div>
@@ -20,22 +21,25 @@
 
     <header class="page-header">
       <div>
-        <div class="eyebrow">PRAKTIKUM 09 · BLENDER SCENE PRODUCTION</div>
-        <h1>3D Scene Studio <span>Camera &amp; Lighting</span></h1>
-        <p>Inspeksi interaktif isi <code>grafkom2.blend</code>: mesh senapan, pisau impor, plane, material sumber, serta pengaturan kamera dan dua lampu dari scene Blender.</p>
+        <div class="eyebrow">PRAKTIKUM 09 · PRODUKSI ADEGAN 3D BLENDER</div>
+        <h1>Studio Adegan 3D <span>Kamera dan Pencahayaan</span></h1>
+        <p>Pelajari isi <code>grafkom2.blend</code> melalui tampilan interaktif yang memuat model senapan, model pisau impor, bidang dasar, material, kamera, dan dua sumber cahaya dari adegan Blender.</p>
         <div class="header-links">
           <a class="text-link" href="../halaman_awal/halaman_praktikum.html">← Daftar Praktikum</a>
-          <a class="text-link" href="./Penjelasan.MD">Buka penjelasan lengkap ↗</a>
+          <a class="text-link" href="#objek-sumber">Daftar objek Blender ↓</a>
+          <a class="text-link" href="#panduan-tugas">Panduan tugas 1–6 ↓</a>
+          <a class="text-link" href="#cara-pakai">Petunjuk penggunaan kanvas ↓</a>
+          <a class="text-link" href="./Penjelasan.MD">Dokumentasi teknis ↗</a>
         </div>
       </div>
-      <div class="status-badge" id="statusBadge" role="status"><span class="status-dot"></span> MEMUAT SCENE...</div>
+      <div class="status-badge" id="statusBadge" role="status"><span class="status-dot"></span> MEMUAT ADEGAN...</div>
     </header>
 
     <section class="asset-banner">
       <div>
         <span class="eyebrow">BERKAS SUMBER BLENDER</span>
         <h2>grafkom2.blend <span class="badge">Satu proyek Blender</span></h2>
-        <p>Canvas memuat <code>grafkom2.glb</code> yang Anda berikan untuk menampilkan mesh dan material dari file Blender ini. Posisi dan skala objek dipertahankan; tidak ada pedestal, cincin, atau ground baru.</p>
+        <p>Kanvas memuat <code>grafkom2.glb</code> yang disediakan sebagai representasi web dari proyek Blender. Geometri, material, posisi, dan skala objek mengikuti berkas sumber tanpa penambahan objek dekoratif.</p>
       </div>
       <a class="button button-outline" href="./grafkom2.blend" download>↓ Unduh grafkom2.blend</a>
     </section>
@@ -45,10 +49,10 @@
         <section class="canvas-panel">
           <div class="panel-heading">
             <div>
-              <span class="eyebrow">LIVE 3D · SUMBER GRAFKOM2.BLEND</span>
-              <h2>Isi grafkom2.blend · Scene Interaktif</h2>
+              <span class="eyebrow">TAMPILAN 3D INTERAKTIF · SUMBER GRAFKOM2.BLEND</span>
+              <h2>Isi grafkom2.blend · Adegan Interaktif</h2>
             </div>
-            <span class="viewport-hint">Drag: orbit <i>·</i> Scroll: zoom <i>·</i> Right drag: pan</span>
+            <span class="viewport-hint">Seret: putar sudut pandang <i>·</i> Gulir: perbesar <i>·</i> Seret tombol kanan: geser</span>
           </div>
           <div class="scene-wrap">
             <div class="scene-overlay">
@@ -57,11 +61,11 @@
               <button class="view-button" data-view="side">SIDE</button>
               <button class="view-button" data-view="top">TOP</button>
             </div>
-            <div id="sceneContainer" aria-label="Interactive 3D diorama preview"></div>
-            <div class="scene-caption"><span class="live-dot"></span> LIVE VIEWPORT <span id="renderInfo">WEBGL · PBR</span></div>
-            <div class="scene-source" id="sceneSource">grafkom2.blend → menyiapkan mesh 3D...</div>
+            <div id="sceneContainer" aria-label="Tampilan interaktif adegan 3D Blender"></div>
+            <div class="scene-caption"><span class="live-dot"></span> TAMPILAN LANGSUNG <span id="renderInfo">WEBGL · PBR</span></div>
+            <div class="scene-source" id="sceneSource">grafkom2.blend → menyiapkan geometri 3D...</div>
             <div class="scene-readout"><span id="canvasCameraStatus">Kamera · 50 mm</span><span id="canvasLightingStatus">Light + Area</span></div>
-            <div class="scene-selection" id="selectionInfo">Klik model untuk melihat detail mesh asli.</div>
+            <div class="scene-selection" id="selectionInfo">Pilih model untuk melihat informasi geometri sumber.</div>
             <div class="scene-error" id="sceneError" hidden></div>
           </div>
 
@@ -80,93 +84,144 @@
 
         <aside class="control-panel">
           <div class="panel-heading compact">
-            <div><span class="eyebrow">SCENE CONTROLS</span><h2>Pengaturan Studio</h2></div>
+            <div><span class="eyebrow">KENDALI ADEGAN</span><h2>Pengaturan Studio</h2></div>
           </div>
 
           <section class="control-group">
-            <h3><span class="section-number">01</span> Kamera &amp; Proyeksi</h3>
+            <h3><span class="section-number">01</span> Kamera dan Proyeksi</h3>
             <label class="field-label" for="cameraMode">Mode kamera</label>
             <select id="cameraMode">
               <option value="perspective">Perspective</option>
               <option value="orthographic">Orthographic</option>
             </select>
-            <div class="range-heading"><label for="focalLength">Focal length</label><output id="focalValue">50 mm</output></div>
+            <div class="range-heading"><label for="focalLength">Panjang fokus</label><output id="focalValue">50 mm</output></div>
             <input id="focalLength" type="range" min="24" max="85" step="1" value="50">
             <div class="range-heading"><label for="cameraHeight">Elevasi kamera</label><output id="heightValue">0.45×</output></div>
             <input id="cameraHeight" type="range" min="0.1" max="1.2" step="0.05" value="0.45">
-            <p class="control-note">Sensor 36 mm · FOV horizontal dihitung dari focal length.</p>
+            <p class="control-note">Sensor berukuran 36 mm. Sudut pandang horizontal dihitung berdasarkan panjang fokus.</p>
           </section>
 
           <section class="control-group">
-            <h3><span class="section-number">02</span> Dua lampu Blender</h3>
-            <label class="select-label" for="lightPreset">Preset pencahayaan</label>
+            <h3><span class="section-number">02</span> Dua Sumber Cahaya Blender</h3>
+            <label class="select-label" for="lightPreset">Pilihan pencahayaan</label>
             <select id="lightPreset">
               <option value="studio">Warna asli</option>
-              <option value="warm">Golden hour</option>
-              <option value="neon">Cyan / magenta</option>
+              <option value="warm">Cahaya hangat</option>
+              <option value="neon">Sian dan magenta</option>
             </select>
             <div class="light-toggles">
               <label><input id="keyToggle" type="checkbox" checked><span class="toggle-mark"></span> Light · Point</label>
               <label><input id="fillToggle" type="checkbox" checked><span class="toggle-mark"></span> Area</label>
             </div>
-            <div class="range-heading"><label for="keyIntensity">Point intensity</label><output id="keyValue">4.0</output></div>
+            <div class="range-heading"><label for="keyIntensity">Intensitas cahaya titik</label><output id="keyValue">4.0</output></div>
             <input id="keyIntensity" type="range" min="0" max="8" step="0.1" value="4">
-            <div class="range-heading"><label for="fillIntensity">Area intensity</label><output id="fillValue">2.0</output></div>
+            <div class="range-heading"><label for="fillIntensity">Intensitas cahaya area</label><output id="fillValue">2.0</output></div>
             <input id="fillIntensity" type="range" min="0" max="5" step="0.1" value="2">
           </section>
 
           <section class="control-group">
-            <h3><span class="section-number">03</span> PBR inspection</h3>
-            <label class="select-label" for="channelSelect">Lihat channel material</label>
+            <h3><span class="section-number">03</span> Pemeriksaan Material PBR</h3>
+            <label class="select-label" for="channelSelect">Pilih kanal material</label>
             <select id="channelSelect">
-              <option value="beauty">Beauty · semua channel</option>
+              <option value="beauty">Beauty · semua kanal</option>
               <option value="baseColor">Base Color / Albedo</option>
               <option value="roughness">Roughness</option>
               <option value="metalness">Metallic</option>
               <option value="uv">UV checker · kedua model</option>
               <option value="wire">Wireframe · topologi mesh</option>
             </select>
-            <p class="control-note">Beauty memakai material asli. Roughness dan Metallic menampilkan nilai material sumber; UV dan wireframe adalah mode inspeksi sementara.</p>
+            <p class="control-note">Mode Beauty menampilkan material sumber. Roughness dan Metallic memperlihatkan nilai material; UV checker dan Wireframe merupakan mode pemeriksaan sementara.</p>
           </section>
 
           <section class="control-group">
-            <h3><span class="section-number">04</span> Isi canvas</h3>
+            <h3><span class="section-number">04</span> Objek pada Kanvas</h3>
             <div class="light-toggles scene-toggles">
               <label><input id="rifleToggle" type="checkbox" checked> Senapan</label>
               <label><input id="knifeToggle" type="checkbox" checked> Pisau</label>
               <label><input id="groundToggle" type="checkbox" checked> Plane.001</label>
             </div>
-            <p class="control-note">Tampilkan atau sembunyikan tiga mesh yang memang ada pada sumber.</p>
+            <p class="control-note">Tampilkan atau sembunyikan masing-masing dari tiga objek geometri yang terdapat dalam berkas sumber.</p>
           </section>
 
           <div class="action-row">
             <button id="orbitButton" class="button button-primary">▶ Putar kamera</button>
             <button id="resetButton" class="button button-outline">Reset</button>
           </div>
-          <button id="captureButton" class="button button-outline capture-button">↓ Simpan tampilan canvas</button>
-          <div class="keyboard-help"><b>Shortcut</b><span><kbd>1–4</kbd> preset kamera</span><span><kbd>C</kbd> proyeksi</span><span><kbd>L</kbd> orbit kamera</span><span><kbd>R</kbd> reset studio</span></div>
+          <button id="captureButton" class="button button-outline capture-button">↓ Simpan tampilan kanvas</button>
+          <div class="keyboard-help"><b>Pintasan</b><span><kbd>1–4</kbd> sudut kamera</span><span><kbd>C</kbd> proyeksi</span><span><kbd>L</kbd> putaran kamera</span><span><kbd>R</kbd> atur ulang</span></div>
         </aside>
       </div>
 
       <section class="asset-details">
         <div class="section-title">
-          <div><span class="eyebrow">ASSET &amp; MATERIAL PIPELINE</span><h2>Dua model, karakter material berbeda</h2></div>
+          <div><span class="eyebrow">ASET DAN MATERIAL</span><h2>Perbedaan Material pada Dua Model</h2></div>
           <span class="asset-status" id="assetStatus">Memuat mesh dan material sumber...</span>
         </div>
         <div class="asset-grid">
           <article class="asset-card">
-            <span class="asset-index">01 / MODELING SENDIRI</span>
-            <h3>Senapan hasil modeling</h3>
-            <p>Mesh <code>Cube.002</code> memiliki 2.549 vertex, 2.338 face, UVMap, dan lima material bertekstur dari berkas sumber. Posisi serta orientasinya tidak diubah di canvas.</p>
+            <span class="asset-index">01 / PEMODELAN SENDIRI</span>
+            <h3>Model senapan hasil pemodelan</h3>
+            <p>Objek <code>Cube.002</code> memiliki 2.549 titik sudut, 2.338 bidang, satu peta UV, dan lima material bertekstur. Kanvas mempertahankan posisi serta orientasi dari berkas sumber.</p>
             <div class="map-list"><span>UV</span><span>Base Color</span><span>5 Material</span></div>
           </article>
           <article class="asset-card">
             <span class="asset-index">02 / MODEL EKSTERNAL</span>
             <h3>Pisau model impor</h3>
-            <p>Mesh <code>Object_2</code> dari hierarki <code>Sketchfab_model</code> memiliki UVMap dan tiga material. Canvas memakai tekstur serta nilai material yang sudah ada dalam GLB.</p>
+            <p>Objek <code>Object_2</code> dalam hierarki <code>Sketchfab_model</code> memiliki peta UV dan tiga material. Kanvas menampilkan tekstur serta nilai material yang tersimpan dalam GLB.</p>
             <div class="map-list"><span>UV</span><span>Base Color</span><span>Roughness</span><span>Metallic</span></div>
           </article>
         </div>
+      </section>
+
+      <section class="object-section" id="objek-sumber" aria-labelledby="objectTitle">
+        <div class="section-title">
+          <div><span class="eyebrow">INVENTARIS PROYEK BLENDER</span><h2 id="objectTitle">Objek dalam grafkom2.blend dan Perannya</h2></div>
+          <span class="guide-kicker">9 objek · diperiksa langsung dalam Blender</span>
+        </div>
+        <p class="guide-lead">Proyek memuat tiga objek Mesh, satu Surface, dua Empty, satu kamera, serta dua lampu. Jenis objek menentukan fungsinya: Mesh membentuk geometri, Empty menyusun hierarki impor, Camera menentukan bingkai render, dan Light mengatur pencahayaan. Hanya tiga Mesh yang memiliki geometri pada GLB untuk ditampilkan di kanvas.</p>
+        <div class="object-grid">
+          <article class="object-card">
+            <div class="object-heading"><code>Cube.002</code><span>Mesh · model utama</span></div>
+            <p>Model senapan ini memiliki 2.549 titik sudut, 2.338 bidang, satu <code>UVMap</code>, dan lima slot material. Pemetaan UV menghubungkan permukaan model dengan gambar warna yang tersimpan pada proyek. Objek ini menjadi contoh pemodelan, pemetaan UV, dan penggunaan material pada <a href="#modeling-uv">ketentuan 1</a>, sekaligus unsur utama komposisi pada <a href="#komposisi-scene">ketentuan 3</a>.</p>
+            <small>Ditampilkan pada kanvas sebagai geometri dan material dari GLB.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Object_2</code><span>Mesh · model eksternal</span></div>
+            <p>Model pisau impor ini memiliki 1.294 titik sudut, 2.144 bidang, satu <code>UVMap</code>, dan tiga slot material. Tekstur Base Color tersedia pada sebagian material; Roughness dan Metallic masih berupa nilai, sementara peta Normal dan AO aktif belum tersedia. Dengan demikian, objek ini berkaitan dengan <a href="#pbr-eksternal">ketentuan 2</a>, tetapi kelengkapan tekstur PBR masih perlu dikerjakan.</p>
+            <small>Ditampilkan pada kanvas sebagai geometri dan material dari GLB.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Plane.001</code><span>Mesh · bidang dasar</span></div>
+            <p>Bidang ini terdiri atas empat titik sudut dan satu bidang permukaan, dengan ukuran sekitar 100 × 100 unit Blender. Fungsinya menyediakan dasar visual dan tempat jatuhnya bayangan. Kehadirannya mendukung <a href="#komposisi-scene">ketentuan 3</a> tentang ground serta <a href="#lighting-scene">ketentuan 4</a> tentang bayangan dan kedalaman.</p>
+            <small>Ditampilkan pada kanvas dan dapat disembunyikan melalui panel objek.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Camera</code><span>Kamera · bingkai render</span></div>
+            <p>Kamera aktif dalam proyek menggunakan panjang fokus 50 mm dan sensor 36 mm. Posisi serta arah kamera menentukan bagian adegan yang masuk ke hasil render Blender. Objek ini digunakan untuk menilai sudut pandang dan komposisi pada <a href="#camera-scene">ketentuan 5</a>, serta gambar akhir pada <a href="#rendering-scene">ketentuan 6</a>.</p>
+            <small>Kamera web memiliki kontrol tersendiri dan membingkai model secara otomatis.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Light</code><span>Light · Point</span></div>
+            <p>Sumber cahaya titik pada proyek memiliki energi 3.000 W. Posisi dan intensitasnya membantu memperjelas bentuk serta pantulan material. Pada <a href="#lighting-scene">ketentuan 4</a>, cahaya ini dapat disesuaikan untuk menguji keterbacaan model dan bayangan.</p>
+            <small>Penampil web menggunakan posisi sumber dan kontrol intensitas sebagai pendekatan visual.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Area</code><span>Light · Area</span></div>
+            <p>Sumber cahaya area memiliki energi 4.000 W. Ukuran sumber cahaya memengaruhi kelembutan bayangan, sehingga lampu ini mendukung pemisahan bentuk model dari bidang dasar pada <a href="#lighting-scene">ketentuan 4</a>.</p>
+            <small>Di kanvas WebGL, posisi lampu digunakan dengan pendekatan SpotLight untuk menampilkan bayangan.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>Sketchfab_model</code><span>Empty · induk impor</span></div>
+            <p>Objek Empty ini tidak memiliki permukaan untuk dirender. Fungsinya adalah mengelompokkan hierarki model eksternal. Di bawahnya terdapat Empty bernama <code>d35e0ab20f704f5d86917ec6e8cae1ea.obj.cleaner.materialmerger.gles</code>, yang menjadi induk langsung <code>Object_2</code>. Kedua transformasi induk perlu diperhatikan saat mengatur posisi dan skala pisau untuk <a href="#komposisi-scene">ketentuan 3</a>.</p>
+            <small>Hierarkinya tersimpan dalam GLB, tetapi kedua Empty tidak menghasilkan geometri terlihat.</small>
+          </article>
+          <article class="object-card">
+            <div class="object-heading"><code>SurfCurve</code><span>Surface · objek pendukung</span></div>
+            <p>Proyek Blender juga memuat objek bertipe Surface bernama <code>SurfCurve</code>. Objek ini terpisah dari tiga Mesh utama dan tidak memiliki mesh yang diekspor ke GLB saat ini. Jika akan dipakai sebagai elemen pendukung <a href="#komposisi-scene">ketentuan 3</a>, periksa bentuk dan fungsinya dalam Blender serta pastikan kontribusinya tampak pada render akhir.</p>
+            <small>Tercatat sebagai node GLB tanpa geometri, sehingga tidak terlihat pada kanvas web.</small>
+          </article>
+        </div>
+        <p class="object-note"><b>Hubungan berkas:</b> <code>grafkom2.blend</code> adalah proyek yang memuat seluruh objek. <code>grafkom2.glb</code> menyediakan tiga Mesh dan hierarki yang dapat dimuat penampil web. Pengaturan kamera serta lampu pada kanvas merupakan representasi interaktif berdasarkan data proyek; gambar akhir tetap dihasilkan melalui Blender.</p>
       </section>
 
       <section class="theory-section">
@@ -175,28 +230,135 @@
           <a class="text-link" href="./Penjelasan.MD">Dokumentasi detail ↗</a>
         </div>
         <div class="theory-grid">
-          <article class="theory-card"><span>01</span><h3>Modeling &amp; UV</h3><p>Model dibuat dari geometri yang disusun menjadi satu objek dengan bentuk dan siluet jelas. UV unwrap memberi setiap vertex koordinat (u, v) agar tekstur 2D menempel terarah pada permukaan.</p></article>
-          <article class="theory-card"><span>02</span><h3>Material sumber</h3><p>Albedo menampilkan tekstur warna dari GLB. Roughness dan Metallic memakai nilai yang tersimpan pada material sumber. Mode inspeksi membantu melihatnya tanpa mengubah berkas.</p></article>
-          <article class="theory-card"><span>03</span><h3>Camera &amp; framing</h3><p>Focal length memengaruhi field of view dan perspektif. Tinggi, target, sudut, proyeksi, serta ruang negatif diatur supaya kedua model terbaca sebagai fokus utama.</p></article>
-          <article class="theory-card"><span>04</span><h3>Light &amp; Area</h3><p>Viewer mengikuti posisi Point Light dan Area Light dari Blender. Plane.001 menerima bayangan. Intensitas dan warna cahaya bisa diuji lewat panel tanpa menambah mesh scene.</p></article>
+          <article class="theory-card"><span>01</span><h3>Pemodelan dan Pemetaan UV</h3><p>Pemodelan membentuk siluet objek melalui susunan geometri. Pemetaan UV memberi koordinat dua dimensi pada permukaan model agar gambar tekstur terpasang sesuai bagian objek.</p></article>
+          <article class="theory-card"><span>02</span><h3>Material Sumber</h3><p>Albedo menentukan warna dasar permukaan. Roughness dan Metallic pada GLB ini menggunakan nilai yang tersimpan dalam material. Mode pemeriksaan memungkinkan keduanya diamati tanpa mengubah berkas sumber.</p></article>
+          <article class="theory-card"><span>03</span><h3>Kamera dan Komposisi</h3><p>Panjang fokus memengaruhi sudut pandang kamera. Posisi, ketinggian, arah pandang, dan ruang kosong di sekitar objek membantu menempatkan kedua model sebagai fokus visual.</p></article>
+          <article class="theory-card"><span>04</span><h3>Pencahayaan</h3><p>Penampil web menggunakan posisi sumber cahaya Point dan Area dari Blender. Bidang <code>Plane.001</code> menerima bayangan. Intensitas dan warna cahaya dapat diuji melalui panel kendali.</p></article>
         </div>
         <div class="render-note">
           <span class="render-icon">▣</span>
-          <p><b>Canvas menampilkan isi model sumber, bukan gambar render.</b> Buka <code>grafkom2.blend</code> di Blender dan tekan F12 untuk merender file aslinya dengan Eevee.</p>
+          <p><b>Kanvas menampilkan geometri dan material sumber secara interaktif.</b> Untuk menghasilkan gambar akhir, buka <code>grafkom2.blend</code> di Blender, periksa pengaturan render, lalu tekan <b>F12</b>.</p>
           <a href="./Penjelasan.MD#rendering">Lihat panduan render →</a>
         </div>
       </section>
 
+      <section class="guide-section" id="panduan-tugas" aria-labelledby="guideTitle">
+        <div class="section-title">
+          <div><span class="eyebrow">PANDUAN PENERAPAN TUGAS</span><h2 id="guideTitle">Penerapan Enam Ketentuan Praktikum</h2></div>
+          <span class="guide-kicker">Berdasarkan isi grafkom2.blend dan grafkom2.glb</span>
+        </div>
+        <p class="guide-lead">Panduan ini menjelaskan konsep setiap ketentuan, menunjukkan bukti yang tersedia pada berkas sumber, dan menguraikan langkah penerapannya di Blender. Fitur kanvas digunakan untuk mengamati model dan menguji pengaturan visual sebelum render akhir.</p>
+
+        <div class="guide-grid">
+          <article class="guide-card" id="modeling-uv">
+            <div class="guide-card-top"><span class="guide-number">01</span><span class="guide-state">Model dan UV tersedia</span></div>
+            <h3>Model Buatan Sendiri, Pemetaan UV, Material, dan Tekstur</h3>
+            <p><code>Cube.002</code> digunakan sebagai model senapan hasil pemodelan. Objek ini memiliki 2.549 titik sudut, 2.338 bidang, satu <code>UVMap</code>, dan lima slot material. Lima gambar warna tersimpan dalam proyek Blender. Koordinat UV menentukan bagian gambar yang diterapkan pada setiap permukaan.</p>
+            <ol>
+              <li>Di Blender, pilih <code>Cube.002</code>. Buka ruang kerja <b>UV Editing</b>, lalu masuk ke <b>Edit Mode</b> untuk memeriksa pulau UV dan gambar tekstur.</li>
+              <li>Buka <b>Material Properties</b> dan <b>Shader Editor</b>. Periksa setiap node <b>Image Texture</b> yang menuju <b>Base Color</b> pada Principled BSDF.</li>
+              <li>Simpan berkas gambar asli atau dokumentasi proses pembuatan untuk menunjukkan bahwa tekstur dibuat sendiri. Rangkaian node pada berkas .blend saja tidak dapat membuktikan asal pembuatan tekstur.</li>
+            </ol>
+            <p class="guide-web"><b>Pada kanvas:</b> pilih senapan untuk melihat data geometri. Gunakan <b>Base Color</b>, <b>UV checker</b>, atau <b>Wireframe</b> untuk memeriksa warna, pemetaan UV, dan topologi. Mode UV checker tidak mengubah tekstur sumber.</p>
+          </article>
+
+          <article class="guide-card" id="pbr-eksternal">
+            <div class="guide-card-top"><span class="guide-number">02</span><span class="guide-state needs-work">Peta PBR perlu dilengkapi</span></div>
+            <h3>Model Eksternal dengan Tekstur PBR</h3>
+            <p><code>Object_2</code> merupakan model pisau dalam hierarki <code>Sketchfab_model</code>. Objek ini memiliki 1.294 titik sudut, 2.144 bidang, peta UV, dan tiga material. GLB menyimpan tekstur warna dasar, sedangkan Roughness dan Metallic masih berupa <em>nilai material</em>. Peta Normal dan Ambient Occlusion belum terhubung sebagai tekstur aktif.</p>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead><tr><th>Kanal</th><th>Fungsi</th><th>Status pada Berkas Sumber</th></tr></thead>
+                <tbody>
+                  <tr><td>Base Color / Albedo</td><td>Warna permukaan</td><td>Tekstur ada</td></tr>
+                  <tr><td>Roughness</td><td>Lebar dan ketajaman kilau</td><td>Nilai material; peta belum ada</td></tr>
+                  <tr><td>Metallic</td><td>Respons logam atau nonlogam</td><td>Nilai material; peta belum ada</td></tr>
+                  <tr><td>Normal</td><td>Detail permukaan tanpa menambah geometri</td><td>Peta belum ada</td></tr>
+                  <tr><td>Ambient Occlusion</td><td>Penegasan celah dan kontak</td><td>Referensi gambar tercatat dalam .blend, tetapi berkas gambar tidak terbaca dan belum terhubung sebagai peta aktif</td></tr>
+                  <tr><td>Emission</td><td>Permukaan yang memancarkan warna</td><td>Opsional; peta tidak tersedia</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ol>
+              <li>Siapkan peta PBR yang mengikuti pemetaan UV pisau. Pada <b>Shader Editor</b>, hubungkan Albedo ke <b>Base Color</b>, Roughness ke <b>Roughness</b>, dan Metallic ke <b>Metallic</b>.</li>
+              <li>Atur peta Roughness, Metallic, Normal, dan AO ke ruang warna <b>Non-Color</b>. Hubungkan peta Normal melalui node <b>Normal Map</b> ke masukan <b>Normal</b>.</li>
+              <li>Untuk menampilkan AO pada material, gabungkan peta tersebut dengan Base Color menggunakan <b>Mix Color → Multiply</b>. Tambahkan Emission hanya apabila model memiliki bagian yang memancarkan cahaya.</li>
+              <li>Kemas tekstur melalui <b>File → External Data → Pack Resources</b>, kemudian ekspor kembali GLB dan perbarui data model web. Periksa izin penggunaan aset eksternal sesuai lisensinya.</li>
+            </ol>
+            <p class="guide-web"><b>Pada kanvas:</b> mode Roughness dan Metallic menampilkan nilai material sumber. Tampilan ini belum menunjukkan keberadaan peta tekstur PBR yang lengkap.</p>
+          </article>
+
+          <article class="guide-card" id="komposisi-scene">
+            <div class="guide-card-top"><span class="guide-number">03</span><span class="guide-state">Tiga mesh sumber</span></div>
+            <h3>Penggabungan Model dan Penyusunan Komposisi</h3>
+            <p>Senapan <code>Cube.002</code>, pisau <code>Object_2</code>, dan bidang dasar <code>Plane.001</code> berada dalam satu adegan. Bidang dasar berukuran sekitar 100 × 100 unit Blender. Kanvas mempertahankan transformasi dari GLB, sedangkan kamera web menyesuaikan bingkai agar kedua model terlihat.</p>
+            <ol>
+              <li>Di Blender, gunakan <b>G</b> untuk memindahkan, <b>R</b> untuk memutar, dan <b>S</b> untuk mengubah skala objek. Periksa agar siluet kedua model tetap terbaca dari sudut kamera.</li>
+              <li>Periksa hubungan objek dengan <code>Plane.001</code>. Bayangan pada titik kontak membantu menunjukkan bahwa objek berada pada bidang dasar.</li>
+              <li>Atur ukuran model utama, jarak antarmodel, dan ruang kosong agar fokus visual jelas. Simpan perubahan pada berkas .blend, kemudian ekspor kembali GLB agar kanvas mengikuti komposisi terbaru.</li>
+            </ol>
+            <p class="guide-web"><b>Pada kanvas:</b> putar sudut pandang untuk mengamati hubungan spasial antarmodel. Gunakan kotak centang Senapan, Pisau, dan Plane.001 untuk menampilkan setiap objek secara terpisah.</p>
+          </article>
+
+          <article class="guide-card" id="lighting-scene">
+            <div class="guide-card-top"><span class="guide-number">04</span><span class="guide-state">Dua lampu sumber</span></div>
+            <h3>Pencahayaan, Bayangan, dan Kedalaman</h3>
+            <p>Proyek Blender memiliki cahaya <code>Light</code> bertipe Point dengan energi 3.000 W dan <code>Area</code> dengan energi 4.000 W. Cahaya Point memancar dari satu titik, sedangkan Area berasal dari permukaan yang lebih luas sehingga dapat menghasilkan bayangan lebih lembut. Penampil web menggunakan posisi kedua lampu tersebut dan mendekati cahaya Area dengan SpotLight untuk menampilkan bayangan secara langsung.</p>
+            <ol>
+              <li>Aktifkan kedua sumber cahaya. Arahkan cahaya Point untuk memperjelas bentuk senapan, lalu gunakan cahaya Area untuk menerangi bagian gelap dan tekstur pisau.</li>
+              <li>Amati pantulan pada logam, detail material lain, serta bayangan pada <code>Plane.001</code>. Intensitas berlebihan dapat mengaburkan perbedaan Roughness, sedangkan intensitas terlalu rendah menyembunyikan detail.</li>
+              <li>Di Blender, sesuaikan <b>Energy</b>, <b>Color</b>, posisi lampu, dan <b>Size</b> Area Light. Lakukan render percobaan untuk menilai bentuk, bayangan, dan kedalaman adegan.</li>
+            </ol>
+            <p class="guide-web"><b>Pada kanvas:</b> kotak centang Point dan Area, penggeser intensitas, serta pilihan warna memungkinkan percobaan pencahayaan. Angka intensitas WebGL merupakan pendekatan visual dan tidak setara langsung dengan satuan watt pada Blender.</p>
+          </article>
+
+          <article class="guide-card" id="camera-scene">
+            <div class="guide-card-top"><span class="guide-number">05</span><span class="guide-state">Kamera 50 mm</span></div>
+            <h3>Kamera, Panjang Fokus, dan Pembingkaian</h3>
+            <p>Kamera sumber menggunakan panjang fokus <b>50 mm</b> dan sensor <b>36 mm</b>. Panjang fokus yang lebih pendek memperluas sudut pandang, sedangkan panjang fokus yang lebih besar mempersempitnya. Sudut pandang horizontal pada web dihitung dengan rumus <code>2 × atan(36 / (2 × panjang fokus))</code>.</p>
+            <ol>
+              <li>Di Blender, pilih <b>Camera → Camera Properties → Lens</b>. Tekan <b>Numpad 0</b> untuk melihat bingkai kamera, kemudian sesuaikan posisi dan rotasinya.</li>
+              <li>Pastikan kedua model terlihat utuh, memiliki proporsi visual yang seimbang, dan didukung ruang kosong yang terarah. Sudut tiga perempat dapat digunakan untuk memperlihatkan volume objek.</li>
+              <li>Pada halaman web, pilih sudut <b>ISO/FRONT/SIDE/TOP</b>, jenis proyeksi, panjang fokus, dan elevasi. Penyesuaian kamera web tidak memindahkan geometri sumber.</li>
+            </ol>
+            <p class="guide-web"><b>Interaksi:</b> seret untuk memutar sudut pandang, gulir untuk memperbesar atau memperkecil, dan seret dengan tombol kanan untuk menggeser tampilan. Tombol <b>Putar kamera</b> mengaktifkan perputaran otomatis; <b>Reset</b> mengembalikan pengaturan awal.</p>
+          </article>
+
+          <article class="guide-card" id="rendering-scene">
+            <div class="guide-card-top"><span class="guide-number">06</span><span class="guide-state needs-work">Hasil akhir perlu diperiksa</span></div>
+            <h3>Perenderan Akhir dengan Eevee atau Cycles</h3>
+            <p>Proyek sumber menggunakan <b>Eevee</b> dengan resolusi <b>1920 × 1080 piksel</b>. Kanvas web menampilkan adegan 3D secara langsung untuk pemeriksaan. Tombol <b>Simpan tampilan kanvas</b> menghasilkan tangkapan WebGL, sedangkan gambar tugas akhir perlu dirender dari proyek Blender.</p>
+            <ol>
+              <li>Buka <code>grafkom2.blend</code>. Lengkapi peta PBR model eksternal, lalu periksa kembali komposisi, bayangan, dan pencahayaan.</li>
+              <li>Pada <b>Render Properties</b>, pilih Eevee atau Cycles. Jika menggunakan Cycles, atur jumlah sampel dan pengurangan derau. Jika menggunakan Eevee, periksa kualitas bayangan dan refleksi. Sesuaikan <b>Color Management</b> agar detail area terang tetap terlihat.</li>
+              <li>Pada <b>Output Properties</b>, tetapkan resolusi 1920 × 1080 dengan skala 100%. Tekan <b>F12</b>, kemudian simpan hasil melalui <b>Image → Save As</b>.</li>
+              <li>Periksa gambar pada ukuran penuh. Pastikan kedua model terlihat utuh, tekstur termuat, karakter material dapat dibedakan, bayangan jelas, dan derau tidak mengganggu.</li>
+            </ol>
+            <p class="guide-web"><b>Status:</b> pengaturan Eevee tersedia dalam berkas sumber. Kelengkapan peta PBR dan kualitas hasil render akhir masih perlu diverifikasi di Blender.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="usage-section" id="cara-pakai" aria-labelledby="usageTitle">
+        <div class="section-title"><div><span class="eyebrow">PETUNJUK PENGGUNAAN</span><h2 id="usageTitle">Langkah Menggunakan Kanvas 3D</h2></div></div>
+        <div class="usage-grid">
+          <div class="usage-step"><b>1</b><div><h3>Buka Adegan</h3><p>Jalankan <code>node praktikum_9/serve.cjs</code> dari direktori utama proyek, kemudian buka <code>http://127.0.0.1:5173/praktikum_9/index.html</code>. Tunggu hingga status <b>MODEL BLENDER TERLIHAT</b> muncul. Jika pemuatan gagal, periksa pesan galat pada area kanvas.</p></div></div>
+          <div class="usage-step"><b>2</b><div><h3>Amati Objek</h3><p>Putar sudut pandang, ubah perbesaran, atau pilih ISO/FRONT/SIDE/TOP. Pilih senapan atau pisau untuk melihat nama objek, jumlah titik sudut dan bidang, serta jumlah material. Gunakan kotak centang untuk membandingkan setiap objek.</p></div></div>
+          <div class="usage-step"><b>3</b><div><h3>Uji Kamera dan Pencahayaan</h3><p>Ubah panjang fokus dan elevasi, kemudian bandingkan proyeksi Perspective dan Orthographic. Nonaktifkan salah satu lampu untuk mengamati perubahan bayangan. Sesuaikan intensitas atau warna cahaya, lalu pilih <b>Reset</b> untuk kembali ke pengaturan awal.</p></div></div>
+          <div class="usage-step"><b>4</b><div><h3>Periksa Material dan Hasil</h3><p>Pilih <b>Beauty</b> untuk melihat material sumber, <b>Base Color</b> untuk warna dasar, <b>Roughness/Metallic</b> untuk nilai material, <b>UV checker</b> untuk pemetaan UV, atau <b>Wireframe</b> untuk topologi. Tangkapan kanvas berfungsi sebagai pratinjau; render akhir dilakukan di Blender.</p></div></div>
+        </div>
+      </section>
+
       <section class="asset-details" aria-labelledby="designConceptTitle">
-        <div class="section-title"><div><span class="eyebrow">KONSEP VISUAL WEB</span><h2 id="designConceptTitle">Font dan tampilan studio</h2></div></div>
+        <div class="section-title"><div><span class="eyebrow">KONSEP VISUAL HALAMAN WEB</span><h2 id="designConceptTitle">Tipografi dan Tata Letak Studio</h2></div></div>
         <div class="asset-grid">
-          <article class="asset-card"><span class="asset-index">TIPOGRAFI</span><h3>Jelas saat membaca dan mengatur</h3><p>Font utama Inter dengan fallback system sans-serif menjaga judul, paragraf, dan tombol tetap mudah dibaca. Angka kamera, nilai cahaya, dan label teknis memakai monospace agar perubahan parameter terlihat stabil.</p></article>
-          <article class="asset-card"><span class="asset-index">WARNA &amp; TATA LETAK</span><h3>Nuansa studio digital</h3><p>Latar biru gelap menempatkan render sebagai fokus. Cyan menandai kontrol aktif dan lampu rim, ungu menghubungkan halaman dengan praktikum lain. Canvas besar di kiri, panel kendali di kanan, lalu teori dan aset di bawah.</p></article>
+          <article class="asset-card"><span class="asset-index">TIPOGRAFI</span><h3>Keterbacaan Teks dan Data</h3><p>Jenis huruf utama Inter, dengan cadangan sans-serif sistem, digunakan untuk menjaga keterbacaan judul, paragraf, dan tombol. Angka kamera, nilai pencahayaan, dan label teknis menggunakan huruf monospace agar perubahan parameter mudah dibandingkan.</p></article>
+          <article class="asset-card"><span class="asset-index">WARNA DAN TATA LETAK</span><h3>Hierarki Visual Studio Digital</h3><p>Latar biru gelap membantu menonjolkan model 3D. Aksen sian menunjukkan kendali aktif, sedangkan ungu menjaga kesinambungan visual dengan halaman praktikum lain. Kanvas ditempatkan sebagai fokus utama; panel kendali berada di sampingnya, dan panduan disusun di bagian bawah.</p></article>
         </div>
       </section>
     </main>
 
-    <footer class="footer-bar"><span>Praktikum 09 · Grafika Komputer</span><span>Three.js real-time preview · Blender untuk final render</span></footer>
+    <footer class="footer-bar"><span>Praktikum 09 · Grafika Komputer</span><span>Pratinjau interaktif Three.js · Perenderan akhir di Blender</span></footer>
   </div>
   <script>
     window.addEventListener('error', (event) => {
@@ -209,6 +371,6 @@
     }, true);
   </script>
   <script defer src="./modelData.js?v=6448300"></script>
-  <script defer src="./viewer.bundle.js?v=sanitized-names"></script>
+  <script defer src="./viewer.bundle.js?v=bahasa-formal"></script>
 </body>
 </html>

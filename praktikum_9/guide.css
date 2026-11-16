@@ -1,0 +1,238 @@
+.object-section,
+.guide-section,
+.usage-section {
+  margin-top: 40px;
+  scroll-margin-top: 20px;
+}
+
+.object-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.object-card {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.object-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.object-heading code {
+  color: #a5f3fc;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.object-heading span {
+  color: #d8b4fe;
+  font: 11px ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.object-card p,
+.object-note {
+  color: #cbd5e1;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.object-card p { margin: 0 0 12px; }
+.object-card p code,
+.object-note code { color: #a5f3fc; overflow-wrap: anywhere; }
+.object-card a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
+.object-card small { color: var(--muted); font-size: 11px; }
+.object-note { margin: 18px 0 0; }
+
+.guide-kicker {
+  color: var(--muted);
+  font: 11px ui-monospace, monospace;
+  text-align: right;
+}
+
+.guide-lead {
+  max-width: 920px;
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.guide-grid,
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-card,
+.usage-step {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.guide-card {
+  scroll-margin-top: 20px;
+}
+
+.guide-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.guide-number {
+  font: 700 12px ui-monospace, monospace;
+  color: var(--cyan);
+}
+
+.guide-state {
+  padding: 4px 8px;
+  border: 1px solid rgba(34, 211, 238, .27);
+  border-radius: 7px;
+  background: rgba(34, 211, 238, .09);
+  color: #a5f3fc;
+  font: 700 10px ui-monospace, monospace;
+  text-align: right;
+}
+
+.guide-state.needs-work {
+  border-color: rgba(245, 158, 11, .35);
+  background: rgba(245, 158, 11, .09);
+  color: #fcd34d;
+}
+
+.guide-card h3,
+.usage-step h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.guide-card p,
+.guide-card li,
+.usage-step p {
+  color: #cbd5e1;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.guide-card p,
+.usage-step p {
+  margin: 0 0 11px;
+}
+
+.guide-card ol {
+  padding-left: 20px;
+  margin: 12px 0 14px;
+}
+
+.guide-card li + li {
+  margin-top: 8px;
+}
+
+.guide-card code,
+.usage-step code {
+  color: #a5f3fc;
+  overflow-wrap: anywhere;
+}
+
+.guide-card .guide-web {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border-left: 3px solid var(--cyan);
+  border-radius: 0 8px 8px 0;
+  background: rgba(34, 211, 238, .07);
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 13px 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.guide-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.guide-table th {
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, .06);
+}
+
+.guide-table td {
+  color: #cbd5e1;
+}
+
+.usage-step {
+  display: flex;
+  gap: 14px;
+}
+
+.usage-step > b {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, .2);
+  color: #d8b4fe;
+  font: 700 12px ui-monospace, monospace;
+}
+
+.usage-step p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .object-grid,
+  .guide-grid,
+  .usage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .guide-kicker {
+    text-align: left;
+  }
+
+  .guide-card,
+  .usage-step,
+  .object-card {
+    padding: 18px;
+  }
+
+  .object-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

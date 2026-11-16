@@ -64,11 +64,11 @@ uvTexture.flipY = false;
 uvTexture.colorSpace = THREE.SRGBColorSpace;
 
 function showError(message) {
-  $('statusBadge').textContent = 'SCENE GAGAL DIMUAT';
+  $('statusBadge').textContent = 'ADEGAN GAGAL DIMUAT';
   $('sceneError').hidden = false;
   $('sceneError').textContent = message;
   $('sceneSource').textContent = 'Gagal memuat grafkom2.glb';
-  $('assetStatus').textContent = 'Model belum terbaca';
+  $('assetStatus').textContent = 'Data model belum terbaca';
 }
 
 function updateFocal() {
@@ -146,10 +146,10 @@ function displayOriginalScene(gltf) {
     updateSceneVisibility();
     $('statusBadge').innerHTML = '<span class="status-dot"></span> MODEL BLENDER TERLIHAT';
     $('sceneSource').textContent = 'Isi grafkom2.blend · Cube.002 + Object_2 + Plane.001';
-    $('assetStatus').textContent = `${modelMeshes.length} bagian mesh asli · material dari GLB`;
+    $('assetStatus').textContent = `${modelMeshes.length} bagian geometri sumber · material dari GLB`;
   } catch (error) {
     console.error(error);
-    showError(`Model GLB terbaca, tetapi scene gagal disiapkan: ${error.message}`);
+    showError(`Model GLB terbaca, tetapi adegan gagal disiapkan: ${error.message}`);
   }
 }
 
@@ -157,7 +157,7 @@ function loadEmbeddedGLB() {
   try {
     const encoded = window.GRAFKOM2_GLB_BASE64;
     if (!encoded) throw new Error('modelData.js tidak ditemukan atau gagal dijalankan.');
-    $('sceneSource').textContent = 'Membaca mesh asli dari grafkom2.glb...';
+    $('sceneSource').textContent = 'Membaca geometri dari grafkom2.glb...';
     const binary = atob(encoded);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -258,15 +258,15 @@ function selectModel(root) {
     selectionBox = null;
   }
   if (!root) {
-    $('selectionInfo').textContent = 'Klik model untuk melihat detail mesh asli.';
+    $('selectionInfo').textContent = 'Pilih model untuk melihat informasi geometri sumber.';
     return;
   }
   selectionBox = new THREE.BoxHelper(root, 0xa78bfa);
   selectionBox.userData.source = root;
   scene.add(selectionBox);
   $('selectionInfo').textContent = root === rifle
-    ? 'Cube.002 · 2.549 vertex · 2.338 face · UVMap · 5 material'
-    : 'Object_2 · 1.294 vertex · 2.144 face · UVMap · 3 material';
+    ? 'Cube.002 · 2.549 titik sudut · 2.338 bidang · UVMap · 5 material'
+    : 'Object_2 · 1.294 titik sudut · 2.144 bidang · UVMap · 3 material';
 }
 
 const raycaster = new THREE.Raycaster();

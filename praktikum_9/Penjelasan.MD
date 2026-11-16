@@ -1,31 +1,49 @@
-# Praktikum 09 — Isi grafkom2.blend pada Canvas
+# Praktikum 09 — Penjelasan Adegan 3D pada Kanvas
 
-## Sumber scene
+## Sumber adegan
 
-Folder ini memakai satu proyek Blender asli, `grafkom2.blend`, dan `grafkom2.glb` yang diberikan pengguna untuk menampilkan mesh di browser. GLB berisi `Cube.002` (senapan), `Object_2` dalam hierarki `Sketchfab_model` (pisau), dan `Plane.001`. Canvas memakai ketiga objek tersebut beserta transform dan material dari GLB. Tidak ada pedestal, cincin, atau ground yang dibuat oleh aplikasi. Three.js menormalkan beberapa nama node saat memuatnya, misalnya `Cube.002` menjadi `Cube002`.
+Direktori ini menggunakan satu proyek Blender, yaitu `grafkom2.blend`. Berkas `grafkom2.glb` digunakan untuk menampilkan geometri proyek tersebut di peramban. GLB memuat `Cube.002` (senapan), `Object_2` dalam hierarki `Sketchfab_model` (pisau), dan `Plane.001` (bidang dasar). Kanvas mempertahankan transformasi serta material ketiga objek dari GLB. Three.js menyesuaikan beberapa nama node saat pemuatan; sebagai contoh, `Cube.002` menjadi `Cube002`.
 
-Browser tidak dapat membaca berkas `.blend` secara langsung. GLB adalah format runtime untuk geometri dan tekstur dari scene Blender; `.blend` tetap proyek yang dibuka di Blender.
+Peramban tidak dapat menampilkan berkas `.blend` secara langsung. GLB menyediakan geometri dan tekstur yang dapat diproses oleh penampil web, sedangkan `.blend` merupakan proyek asli yang dibuka dan disunting di Blender.
 
-## Modeling, UV, dan material
+## Inventaris objek dan kaitannya dengan ketentuan tugas
 
-`Cube.002` memiliki 2.549 vertex, 2.338 face, UVMap, dan lima slot material bertekstur. `Object_2` memiliki 1.294 vertex, 2.144 face, UVMap, dan tiga slot material. Mode **Beauty** pada canvas mempertahankan material GLB. Mode Base Color, Roughness, Metallic, UV checker, dan Wireframe adalah alat inspeksi sementara; mode tersebut tidak menambah objek ke scene atau mengubah berkas sumber.
+Pemeriksaan langsung pada `grafkom2.blend` menunjukkan sembilan objek. Tiga objek bertipe Mesh mempunyai geometri pada GLB; objek lainnya memiliki fungsi yang berbeda dalam proyek Blender.
 
-GLB yang diberikan memuat tekstur Base Color serta nilai Roughness dan Metallic. Peta Normal, Ambient Occlusion, dan Emission tidak tersedia sebagai channel tekstur terpisah dalam GLB tersebut. Karena canvas sekarang harus setia pada sumber, aplikasi tidak memasang peta PBR buatan di atas model. Untuk memenuhi ketentuan tugas tentang peta PBR lengkap, peta yang benar perlu ditambahkan ke material pada proyek Blender sumber lalu diekspor kembali.
+| Objek | Jenis dan data sumber | Peran dalam tugas | Tampilan web |
+| --- | --- | --- | --- |
+| `Cube.002` | Mesh senapan; 2.549 titik sudut, 2.338 bidang, UVMap, lima material | Model utama untuk ketentuan 1 (pemodelan, UV, material, dan tekstur) serta ketentuan 3 (komposisi) | Geometri dan material ditampilkan |
+| `Object_2` | Mesh pisau dalam hierarki `Sketchfab_model`; 1.294 titik sudut, 2.144 bidang, UVMap, tiga material | Model eksternal untuk ketentuan 2 dan pasangan komposisi pada ketentuan 3 | Geometri dan material ditampilkan; peta PBR lengkap belum tersedia |
+| `Plane.001` | Mesh bidang dasar; empat titik sudut, satu bidang, ukuran sekitar 100 × 100 unit Blender | Ground pada ketentuan 3 dan penerima bayangan pada ketentuan 4 | Geometri ditampilkan dan dapat disembunyikan |
+| `Camera` | Kamera aktif; panjang fokus 50 mm, sensor 36 mm | Sudut pandang pada ketentuan 5 dan bingkai gambar akhir pada ketentuan 6 | Kamera interaktif web membingkai model secara otomatis |
+| `Light` | Lampu Point; energi 3.000 W | Pencahayaan bentuk dan material pada ketentuan 4 | Posisi sumber digunakan sebagai dasar pendekatan WebGL |
+| `Area` | Lampu Area; energi 4.000 W | Pencahayaan tambahan dan kelembutan bayangan pada ketentuan 4 | Diwakili pendekatan SpotLight untuk bayangan WebGL |
+| `Sketchfab_model` | Empty induk hierarki impor | Mengelompokkan dan mentransformasikan model eksternal untuk ketentuan 3 | Hierarki ada; tidak menghasilkan geometri |
+| `d35e0ab20f704f5d86917ec6e8cae1ea.obj.cleaner.materialmerger.gles` | Empty anak `Sketchfab_model` dan induk `Object_2` | Meneruskan transformasi model pisau untuk ketentuan 3 | Hierarki ada; tidak menghasilkan geometri |
+| `SurfCurve` | Objek Surface terpisah | Dapat dievaluasi sebagai elemen pendukung komposisi pada ketentuan 3 | Tercatat tanpa mesh yang dapat ditampilkan pada GLB |
+
+Keberadaan UV dan material pada `Cube.002` dapat diperiksa melalui proyek. Kepemilikan proses pemodelan dan pembuatan tekstur perlu didukung berkas kerja atau dokumentasi proses; nama objek dan node material saja tidak membuktikan siapa pembuatnya. Ketentuan render akhir perlu dinilai dari hasil render Blender, bukan dari tangkapan kanvas web.
+
+## Pemodelan, pemetaan UV, dan material
+
+`Cube.002` memiliki 2.549 titik sudut, 2.338 bidang, peta UV, dan lima slot material bertekstur. `Object_2` memiliki 1.294 titik sudut, 2.144 bidang, peta UV, dan tiga slot material. Mode **Beauty** pada kanvas menampilkan material GLB. Mode Base Color, Roughness, Metallic, UV checker, dan Wireframe digunakan untuk pemeriksaan sementara tanpa mengubah berkas sumber.
+
+GLB memuat tekstur Base Color serta nilai Roughness dan Metallic. Peta Normal, Ambient Occlusion, dan Emission belum tersedia sebagai kanal tekstur aktif yang terpisah. Untuk memenuhi ketentuan peta PBR lengkap, peta yang sesuai dengan pemetaan UV model perlu dihubungkan pada material proyek Blender, kemudian adegan diekspor kembali ke GLB.
 
 ## Komposisi, kamera, dan pencahayaan
 
-Posisi, skala, orientasi, dan plane berasal dari sumber. Kamera web otomatis membingkai `Cube.002` dan `Object_2` agar keduanya terlihat tanpa mengubah transform objek. Pengguna dapat mengubah focal length, proyeksi, elevasi, orbit, zoom, dan preset sudut pandang. Kamera asli tetap tersimpan dalam `.blend`.
+Posisi, skala, orientasi, dan bidang dasar berasal dari berkas sumber. Kamera web menyesuaikan bingkai agar `Cube.002` dan `Object_2` terlihat tanpa mengubah transformasi objek. Panjang fokus, jenis proyeksi, elevasi, dan sudut pandang dapat diatur melalui panel. Kamera asli tetap tersimpan dalam `.blend`.
 
-Sumber Blender memiliki dua lampu: `Light` bertipe Point dan `Area` bertipe Area. Viewer memakai posisi kedua lampu tersebut. Area Light diaproksimasi sebagai SpotLight pada WebGL agar bayangannya dapat ditampilkan. Panel mengatur intensitas dan warna dua lampu itu; Ambient Light rendah mendekati pencahayaan world Blender. Tidak ada mesh lampu tambahan pada canvas.
+Proyek Blender memiliki dua sumber cahaya: `Light` bertipe Point dan `Area` bertipe Area. Penampil web mengikuti posisi keduanya dan mendekati cahaya Area dengan SpotLight agar bayangan dapat ditampilkan di WebGL. Panel menyediakan pengaturan intensitas serta warna. Pencahayaan ambien berintensitas rendah digunakan sebagai pendekatan terhadap pencahayaan lingkungan Blender.
 
 ## Rendering
 
-Canvas adalah render WebGL interaktif dari mesh sumber, bukan gambar PNG. Tombol **Simpan tampilan canvas** menyimpan sudut pandang yang aktif. Untuk render final Eevee atau Cycles, buka `grafkom2.blend` di Blender, atur kamera dan kualitas render sesuai kebutuhan, lalu tekan **F12**.
+Kanvas menampilkan adegan 3D melalui perenderan WebGL interaktif. Tombol **Simpan tampilan kanvas** menyimpan pratinjau dari sudut pandang aktif. Untuk menghasilkan gambar tugas akhir, buka `grafkom2.blend` di Blender, lengkapi material, periksa kamera dan pencahayaan, pilih Eevee atau Cycles, lalu tekan **F12**.
 
-## Konsep font dan web
+## Konsep tipografi dan halaman web
 
-Tampilan mengikuti praktikum lain: latar biru gelap, aksen cyan dan ungu, serta canvas besar dengan panel kontrol. Inter dengan fallback font sistem dipakai untuk teks utama. Label angka dan status memakai monospace agar perubahan parameter mudah dibaca. Pada layar kecil, panel kontrol berpindah ke bawah canvas.
+Rancangan mengikuti gaya halaman praktikum lain melalui latar biru gelap dan aksen sian serta ungu. Jenis huruf Inter, dengan cadangan huruf sistem, digunakan untuk teks utama. Angka dan status menggunakan huruf monospace agar nilai parameter mudah dibandingkan. Pada layar kecil, panel kendali tersusun di bawah kanvas.
 
 ## Menjalankan
 
-Jalankan `node praktikum_9/serve.cjs` dari root proyek, lalu buka `http://127.0.0.1:5173/praktikum_9/index.html`. `viewer.bundle.js` berisi runtime Three.js lokal. `modelData.js` menyimpan byte yang identik dengan `grafkom2.glb`, sehingga viewer tidak perlu melakukan `fetch` terhadap file GLB. `main.js` adalah sumber viewer; setelah mengubahnya, jalankan `node praktikum_9/build_web.cjs` untuk membangun ulang bundle. Jika GLB diganti, jalankan `node praktikum_9/build_model_data.cjs` agar salinan byte tertanam ikut diperbarui.
+Jalankan `node praktikum_9/serve.cjs` dari direktori utama proyek, kemudian buka `http://127.0.0.1:5173/praktikum_9/index.html`. Berkas `viewer.bundle.js` memuat penampil Three.js lokal. Berkas `modelData.js` menyimpan salinan data yang identik dengan `grafkom2.glb` agar model dapat dimuat tanpa permintaan berkas terpisah. Setelah mengubah `main.js`, jalankan `node praktikum_9/build_web.cjs`. Jika GLB diganti, jalankan `node praktikum_9/build_model_data.cjs` agar data model pada halaman web ikut diperbarui.
