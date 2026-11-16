@@ -1,6 +1,7 @@
-"""Build the finished Blender scene and the GLB used by the web canvas.
+"""One-time script used to upgrade the original grafkom2.blend scene.
 
-Run from this directory with: blender -b grafkom2.blend --python build_scene.py
+The web canvas now uses the GLB supplied separately by the user. Running this
+script on the delivered, already upgraded .blend exits without replacing it.
 """
 import bpy
 import math
@@ -11,6 +12,10 @@ ROOT = Path(bpy.data.filepath).parent
 ASSETS = ROOT / 'assets'
 ASSETS.mkdir(exist_ok=True)
 scene = bpy.context.scene
+bpy.context.preferences.filepaths.save_version = 0
+if 'Model_Sendiri_UV' in bpy.data.objects and 'Model_Impor_PBR' in bpy.data.objects:
+    print('grafkom2.blend sudah berisi scene final; grafkom2.glb dan final_render.png telah dibuat.')
+    raise SystemExit(0)
 
 custom = bpy.data.objects['Cube.002']
 imported = bpy.data.objects['Object_2']
@@ -168,7 +173,7 @@ for obj in scene.objects:
     if obj.type == 'MESH':
         obj.select_set(True)
 bpy.context.view_layer.objects.active = custom
-bpy.ops.export_scene.gltf(filepath=str(ROOT / 'grafkom2_studio.glb'), export_format='GLB', use_selection=True)
+bpy.ops.export_scene.gltf(filepath=str(ROOT / 'grafkom2.glb'), export_format='GLB', use_selection=True)
 
 # Blender's Principled shader has no AO socket. Multiply AO into the imported
 # model's base color for the final Blender render; web uses its separate AO map.
@@ -190,5 +195,5 @@ for mat in imported.data.materials:
         mix.inputs[1].default_value = bsdf.inputs['Base Color'].default_value
     links.new(ao_node.outputs['Color'], mix.inputs[2])
     links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'grafkom2_studio.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'grafkom2.blend'))
 bpy.ops.render.render(write_still=True)

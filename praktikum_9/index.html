@@ -9,8 +9,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
       }
     }
   </script>
@@ -42,10 +42,10 @@
     <section class="asset-banner">
       <div>
         <span class="eyebrow">BERKAS SUMBER BLENDER</span>
-        <h2>grafkom2_studio.blend <span class="badge">Scene final</span></h2>
-        <p>Scene final disusun dari dua model pada <code>grafkom2.blend</code>. Canvas memuat ekspor GLB dari scene yang sama untuk menguji komposisi, material, kamera, dan pencahayaan.</p>
+        <h2>grafkom2.blend <span class="badge">Satu proyek Blender</span></h2>
+        <p>File ini berisi dua model, UV, material, ground, kamera, dan tiga lampu. Canvas memuat <code>grafkom2.glb</code> yang Anda berikan, lalu menata mesh dan mengaktifkan kontrol scene 3D secara langsung.</p>
       </div>
-      <a class="button button-outline" href="./grafkom2_studio.blend" download>↓ Unduh scene final .blend</a>
+      <a class="button button-outline" href="./grafkom2.blend" download>↓ Unduh grafkom2.blend</a>
     </section>
 
     <main>
@@ -53,8 +53,8 @@
         <section class="canvas-panel">
           <div class="panel-heading">
             <div>
-              <span class="eyebrow">INTERACTIVE VIEWPORT</span>
-              <h2>Diorama Senapan &amp; Pisau · PBR Preview</h2>
+              <span class="eyebrow">LIVE 3D · SUMBER GRAFKOM2.BLEND</span>
+              <h2>Diorama Senapan &amp; Pisau · Scene Interaktif</h2>
             </div>
             <span class="viewport-hint">Drag: orbit <i>·</i> Scroll: zoom <i>·</i> Right drag: pan</span>
           </div>
@@ -67,6 +67,9 @@
             </div>
             <div id="sceneContainer" aria-label="Interactive 3D diorama preview"></div>
             <div class="scene-caption"><span class="live-dot"></span> LIVE VIEWPORT <span id="renderInfo">WEBGL · PBR</span></div>
+            <div class="scene-source" id="sceneSource">grafkom2.blend → menyiapkan mesh 3D...</div>
+            <div class="scene-readout"><span id="canvasCameraStatus">Kamera · 50 mm</span><span id="canvasLightingStatus">Key + Fill + Rim</span></div>
+            <div class="scene-selection" id="selectionInfo">Klik senapan atau pisau untuk melihat detail mesh dan material.</div>
             <div class="scene-error" id="sceneError" hidden></div>
           </div>
 
@@ -133,14 +136,28 @@
               <option value="metalness">Metallic</option>
               <option value="normal">Normal</option>
               <option value="ao">Ambient Occlusion</option>
+              <option value="uv">UV checker · kedua model</option>
+              <option value="wire">Wireframe · topologi mesh</option>
             </select>
-            <p class="control-note">Channel preview mengisolasi tekstur model impor agar setiap map mudah diperiksa.</p>
+            <p class="control-note">Peta PBR berlaku untuk pisau impor. UV checker dan wireframe tampil langsung pada kedua mesh.</p>
+          </section>
+
+          <section class="control-group">
+            <h3><span class="section-number">04</span> Isi canvas</h3>
+            <div class="light-toggles scene-toggles">
+              <label><input id="rifleToggle" type="checkbox" checked> Senapan</label>
+              <label><input id="knifeToggle" type="checkbox" checked> Pisau</label>
+              <label><input id="groundToggle" type="checkbox" checked> Ground</label>
+              <label><input id="lightHelperToggle" type="checkbox"> Posisi lampu</label>
+            </div>
+            <p class="control-note">Tampilkan atau sembunyikan mesh hasil ekspor Blender dan penanda posisi tiga lampu langsung di viewport.</p>
           </section>
 
           <div class="action-row">
             <button id="orbitButton" class="button button-primary">▶ Putar kamera</button>
             <button id="resetButton" class="button button-outline">Reset</button>
           </div>
+          <button id="captureButton" class="button button-outline capture-button">↓ Simpan tampilan canvas</button>
           <div class="keyboard-help"><b>Shortcut</b><span><kbd>1–4</kbd> preset kamera</span><span><kbd>C</kbd> proyeksi</span><span><kbd>L</kbd> orbit kamera</span><span><kbd>R</kbd> reset studio</span></div>
         </aside>
       </div>
@@ -179,13 +196,9 @@
         </div>
         <div class="render-note">
           <span class="render-icon">▣</span>
-          <p><b>Render final dibuat di Blender Eevee.</b> Lihat <a href="./final_render.png" target="_blank" rel="noopener">final_render.png</a> atau buka <code>grafkom2_studio.blend</code> untuk mengatur ulang scene dan merender kembali.</p>
+          <p><b>Canvas adalah render 3D interaktif dari mesh Blender.</b> Berkas <code>grafkom2.blend</code> juga siap dirender dengan Eevee melalui F12. Hasil render Blender tersedia terpisah sebagai <a href="./final_render.png" target="_blank" rel="noopener">final_render.png</a>.</p>
           <a href="./Penjelasan.MD#6-final-render-blender">Lihat panduan render →</a>
         </div>
-        <figure class="final-render-preview">
-          <a href="./final_render.png" target="_blank" rel="noopener"><img src="./final_render.png" alt="Render Eevee scene senapan dan pisau pada dua pedestal dengan pencahayaan studio"></a>
-          <figcaption>Final render Blender Eevee · 1600 × 900 · AgX</figcaption>
-        </figure>
       </section>
 
       <section class="asset-details" aria-labelledby="designConceptTitle">

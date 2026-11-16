@@ -2,7 +2,7 @@
 
 ## 1. Konsep scene
 
-Scene menampilkan **senapan hasil modeling sendiri** dari mesh `Cube.002` dan **pisau impor** dari mesh `Object_2` di `grafkom2.blend`. Keduanya ditempatkan pada pedestal terpisah dengan satu ground, sehingga siluet dan perbedaan material dapat dibaca dalam satu frame. `grafkom2.blend` dipertahankan sebagai sumber; `grafkom2_studio.blend` adalah scene final yang sudah dirapikan.
+Scene menampilkan **senapan hasil modeling sendiri** dari mesh awal `Cube.002` dan **pisau impor** dari mesh awal `Object_2`. Keduanya kini berada dalam **satu proyek Blender, `grafkom2.blend`**, pada pedestal terpisah dengan satu ground. Nama mesh dalam scene final menjadi `Model_Sendiri_UV` dan `Model_Impor_PBR`. Tidak ada proyek `.blend` kedua.
 
 ## 2. Modeling, UV, material, dan tekstur
 
@@ -25,14 +25,14 @@ Kamera Blender menggunakan focal length **50 mm**, sensor **36 mm**, sudut tiga 
 
 ## 6. Final render Blender
 
-`final_render.png` dihasilkan dari `grafkom2_studio.blend` dengan **Eevee**, resolusi **1600 × 900**, dan view transform **AgX**. Untuk mengulangnya:
+`final_render.png` dihasilkan dari `grafkom2.blend` dengan **Eevee**, resolusi **1600 × 900**, dan view transform **AgX**. File PNG ini adalah keluaran render Blender dan tidak digunakan sebagai isi canvas. Untuk mengulangnya:
 
-1. Buka `grafkom2_studio.blend` di Blender.
+1. Buka `grafkom2.blend` di Blender.
 2. Pastikan kedua model, ground, ketiga Area Light, dan kamera aktif terlihat.
 3. Pilih Eevee atau Cycles; untuk Cycles, aktifkan denoise dan sesuaikan samples menurut kemampuan komputer.
 4. Tekan **F12**, lalu simpan hasil dari jendela Render Result.
 
-Canvas menggunakan `grafkom2_studio.glb` yang diekspor dari scene sama. Tampilan real-time Three.js dapat berbeda dari Eevee karena model pencahayaan dan pengolahan warna browser tidak identik.
+Canvas memuat **`grafkom2.glb` yang diberikan pengguna**. GLB tersebut berisi mesh senapan `Cube.002`, pisau `Object_2`, dan plane asli. Saat dimuat, aplikasi menormalkan skala dan posisi dua model, menyembunyikan plane sangat besar dari ekspor, lalu membuat ground dan pedestal di scene WebGL. Peta Roughness, Metallic, Normal, dan AO pelengkap dipasang pada material pisau saat runtime. Browser tidak dapat membaca format proyek `.blend` secara langsung; `grafkom2.blend` tetap satu proyek Blender untuk dibuka dan dirender di Blender. Canvas menampilkan model 3D yang dapat diorbit dan diterangi ulang, bukan gambar PNG. Pilihan **UV checker** menempelkan pola buatan di atas koordinat UV kedua model; **Wireframe** memperlihatkan topologi mesh. Klik model untuk melihat jumlah vertex, face, dan materialnya. Tombol **Simpan tampilan canvas** mengambil gambar dari sudut kamera dan lighting yang sedang aktif.
 
 ## 7. Konsep font dan web
 
@@ -44,12 +44,13 @@ Canvas berukuran dominan di kiri agar model menjadi fokus. Kontrol kamera, light
 
 | Berkas | Fungsi |
 | --- | --- |
-| `grafkom2.blend` | Sumber dua model asli |
-| `build_scene.py` | Menyusun scene final, melengkapi PBR, mengekspor GLB, dan merender PNG |
-| `grafkom2_studio.blend` | Scene Blender final |
-| `grafkom2_studio.glb` | Aset mesh untuk canvas Three.js |
+| `grafkom2.blend` | Satu proyek Blender final: dua model, UV, material, ground, lampu, dan kamera |
+| `build_scene.py` | Skrip satu kali untuk menata sumber awal dan mengekspor model serta render |
+| `grafkom2.glb` | File GLB yang diberikan pengguna, dipakai langsung sebagai sumber mesh pada canvas |
 | `assets/*.png` | Peta Roughness, Metallic, Normal, dan AO buatan untuk model impor |
 | `final_render.png` | Hasil render Eevee |
 | `index.html`, `style.css`, `main.js` | Halaman praktikum dan kontrol canvas |
+| `vendor/three/` | Runtime Three.js lokal agar canvas tidak membutuhkan CDN |
+| `serve.cjs` | Server lokal untuk menjalankan ES modules dan GLB |
 
-Jalankan halaman melalui Live Server atau server lokal agar import module Three.js dan file GLB dapat dibaca browser. Koneksi internet diperlukan untuk memuat Three.js dari CDN.
+Jalankan dari root proyek dengan `node praktikum_9/serve.cjs`, lalu buka `http://127.0.0.1:5173/praktikum_9/index.html`. Bisa juga memakai Live Server. Berkas `.blend` bukan format web; membuka `index.html` langsung melalui `file://` dapat membuat browser memblokir ES modules dan GLB. Runtime Three.js sudah tersedia lokal, jadi koneksi internet tidak diperlukan untuk canvas.

@@ -41,6 +41,8 @@ Website praktikum interaktif menggunakan HTML, CSS, dan JavaScript tanpa React.
 ## Cara Menjalankan
 Buka `index.html` di browser. Untuk hasil terbaik gunakan VS Code + Live Server.
 
+Untuk Praktikum 09, jalankan `node praktikum_9/serve.cjs` dari folder proyek, lalu buka `http://127.0.0.1:5173/praktikum_9/index.html`. Canvas memuat mesh 3D hasil ekspor `grafkom2.blend` secara lokal; membuka HTML langsung lewat `file://` dapat memblokir model dan modul JavaScript.
+
 ## Kontrol Praktikum 1
 ### State-Based
 - W/A/S/D atau Arrow: menggerakkan player
