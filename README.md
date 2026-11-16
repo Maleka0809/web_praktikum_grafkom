@@ -35,13 +35,13 @@ Website praktikum interaktif menggunakan HTML, CSS, dan JavaScript tanpa React.
 - `praktikum_6/` — Praktikum 06 (Framework WebGL / Three.js)
 - `praktikum_7/` — Praktikum 07 (Animasi Kompleks & Hierarchical Scene 3D)
 - `praktikum_8/` — Praktikum 08 (Blender Fundamental & 3D Modeling)
-- `praktikum_9/` — Praktikum 09 (scene Blender, dua model, PBR, kontrol kamera dan lighting, render Eevee)
+- `praktikum_9/` — Praktikum 09 (isi scene Blender asli, dua model, plane, inspeksi material, serta kontrol kamera dan dua lampu)
 - `ETS/` — Evaluasi Tengah Semester (All-in-One Studio: WebGL 2.0 Native, GLSL Shader Lab, & Three.js 3D Studio)
 
 ## Cara Menjalankan
 Buka `index.html` di browser. Untuk hasil terbaik gunakan VS Code + Live Server.
 
-Untuk Praktikum 09, jalankan `node praktikum_9/serve.cjs` dari folder proyek, lalu buka `http://127.0.0.1:5173/praktikum_9/index.html`. Canvas memuat mesh 3D hasil ekspor `grafkom2.blend` secara lokal; membuka HTML langsung lewat `file://` dapat memblokir model dan modul JavaScript.
+Untuk Praktikum 09, jalankan `node praktikum_9/serve.cjs` dari folder proyek, lalu buka `http://127.0.0.1:5173/praktikum_9/index.html`. Canvas memuat mesh 3D dari GLB sumber melalui `modelData.js` lokal; model tidak bergantung pada permintaan jaringan dari browser.
 
 ## Kontrol Praktikum 1
 ### State-Based

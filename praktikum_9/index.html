@@ -6,14 +6,6 @@
   <meta name="description" content="Praktikum 09: studio scene 3D Blender dengan modeling, UV, tekstur PBR, pencahayaan, kamera, dan panduan render.">
   <title>Praktikum 09 — Blender Scene, Camera &amp; Lighting</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/build/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -30,7 +22,7 @@
       <div>
         <div class="eyebrow">PRAKTIKUM 09 · BLENDER SCENE PRODUCTION</div>
         <h1>3D Scene Studio <span>Camera &amp; Lighting</span></h1>
-        <p>Diorama dua model dari <code>grafkom2.blend</code>: senapan hasil modeling sendiri dan pisau impor, dengan UV, material PBR, kamera, pencahayaan tiga titik, dan hasil render Blender.</p>
+        <p>Inspeksi interaktif isi <code>grafkom2.blend</code>: mesh senapan, pisau impor, plane, material sumber, serta pengaturan kamera dan dua lampu dari scene Blender.</p>
         <div class="header-links">
           <a class="text-link" href="../halaman_awal/halaman_praktikum.html">← Daftar Praktikum</a>
           <a class="text-link" href="./Penjelasan.MD">Buka penjelasan lengkap ↗</a>
@@ -43,7 +35,7 @@
       <div>
         <span class="eyebrow">BERKAS SUMBER BLENDER</span>
         <h2>grafkom2.blend <span class="badge">Satu proyek Blender</span></h2>
-        <p>File ini berisi dua model, UV, material, ground, kamera, dan tiga lampu. Canvas memuat <code>grafkom2.glb</code> yang Anda berikan, lalu menata mesh dan mengaktifkan kontrol scene 3D secara langsung.</p>
+        <p>Canvas memuat <code>grafkom2.glb</code> yang Anda berikan untuk menampilkan mesh dan material dari file Blender ini. Posisi dan skala objek dipertahankan; tidak ada pedestal, cincin, atau ground baru.</p>
       </div>
       <a class="button button-outline" href="./grafkom2.blend" download>↓ Unduh grafkom2.blend</a>
     </section>
@@ -54,7 +46,7 @@
           <div class="panel-heading">
             <div>
               <span class="eyebrow">LIVE 3D · SUMBER GRAFKOM2.BLEND</span>
-              <h2>Diorama Senapan &amp; Pisau · Scene Interaktif</h2>
+              <h2>Isi grafkom2.blend · Scene Interaktif</h2>
             </div>
             <span class="viewport-hint">Drag: orbit <i>·</i> Scroll: zoom <i>·</i> Right drag: pan</span>
           </div>
@@ -68,21 +60,21 @@
             <div id="sceneContainer" aria-label="Interactive 3D diorama preview"></div>
             <div class="scene-caption"><span class="live-dot"></span> LIVE VIEWPORT <span id="renderInfo">WEBGL · PBR</span></div>
             <div class="scene-source" id="sceneSource">grafkom2.blend → menyiapkan mesh 3D...</div>
-            <div class="scene-readout"><span id="canvasCameraStatus">Kamera · 50 mm</span><span id="canvasLightingStatus">Key + Fill + Rim</span></div>
-            <div class="scene-selection" id="selectionInfo">Klik senapan atau pisau untuk melihat detail mesh dan material.</div>
+            <div class="scene-readout"><span id="canvasCameraStatus">Kamera · 50 mm</span><span id="canvasLightingStatus">Light + Area</span></div>
+            <div class="scene-selection" id="selectionInfo">Klik model untuk melihat detail mesh asli.</div>
             <div class="scene-error" id="sceneError" hidden></div>
           </div>
 
           <div class="hud-grid">
             <div class="hud-card"><span>CAMERA</span><b id="hudCamera">Perspective · 50 mm</b></div>
             <div class="hud-card"><span>FIELD OF VIEW</span><b id="hudFov">39.6°</b></div>
-            <div class="hud-card"><span>LIGHT RIG</span><b id="hudLighting">3-point · ON</b></div>
-            <div class="hud-card"><span>PBR CHANNELS</span><b id="hudPbr">Base · Rough · Metal · Normal · AO</b></div>
+            <div class="hud-card"><span>LIGHT SUMBER</span><b id="hudLighting">Light + Area</b></div>
+            <div class="hud-card"><span>MATERIAL SUMBER</span><b id="hudPbr">Base Color · Roughness · Metallic</b></div>
           </div>
 
           <div class="model-legend">
-            <div><span class="legend-swatch swatch-custom"></span><span><b>01 · SENAPAN</b><small>Model sendiri · UV + tekstur dalam .blend</small></span></div>
-            <div><span class="legend-swatch swatch-asset"></span><span><b>02 · PISAU</b><small>Model impor · GLB + peta PBR pelengkap</small></span></div>
+            <div><span class="legend-swatch swatch-custom"></span><span><b>01 · CUBE.002</b><small>Senapan · mesh dan material sumber</small></span></div>
+            <div><span class="legend-swatch swatch-asset"></span><span><b>02 · OBJECT_2</b><small>Pisau · mesh dan material sumber</small></span></div>
           </div>
         </section>
 
@@ -100,30 +92,27 @@
             </select>
             <div class="range-heading"><label for="focalLength">Focal length</label><output id="focalValue">50 mm</output></div>
             <input id="focalLength" type="range" min="24" max="85" step="1" value="50">
-            <div class="range-heading"><label for="cameraHeight">Tinggi kamera</label><output id="heightValue">8.1</output></div>
-            <input id="cameraHeight" type="range" min="2" max="12" step="0.1" value="8.1">
+            <div class="range-heading"><label for="cameraHeight">Elevasi kamera</label><output id="heightValue">0.45×</output></div>
+            <input id="cameraHeight" type="range" min="0.1" max="1.2" step="0.05" value="0.45">
             <p class="control-note">Sensor 36 mm · FOV horizontal dihitung dari focal length.</p>
           </section>
 
           <section class="control-group">
-            <h3><span class="section-number">02</span> Lighting rig</h3>
+            <h3><span class="section-number">02</span> Dua lampu Blender</h3>
             <label class="select-label" for="lightPreset">Preset pencahayaan</label>
             <select id="lightPreset">
-              <option value="studio">Studio softbox</option>
+              <option value="studio">Warna asli</option>
               <option value="warm">Golden hour</option>
               <option value="neon">Cyan / magenta</option>
             </select>
             <div class="light-toggles">
-              <label><input id="keyToggle" type="checkbox" checked><span class="toggle-mark"></span> Key</label>
-              <label><input id="fillToggle" type="checkbox" checked><span class="toggle-mark"></span> Fill</label>
-              <label><input id="rimToggle" type="checkbox" checked><span class="toggle-mark"></span> Rim</label>
+              <label><input id="keyToggle" type="checkbox" checked><span class="toggle-mark"></span> Light · Point</label>
+              <label><input id="fillToggle" type="checkbox" checked><span class="toggle-mark"></span> Area</label>
             </div>
-            <div class="range-heading"><label for="keyIntensity">Key intensity</label><output id="keyValue">4.0</output></div>
+            <div class="range-heading"><label for="keyIntensity">Point intensity</label><output id="keyValue">4.0</output></div>
             <input id="keyIntensity" type="range" min="0" max="8" step="0.1" value="4">
-            <div class="range-heading"><label for="fillIntensity">Fill intensity</label><output id="fillValue">2.0</output></div>
+            <div class="range-heading"><label for="fillIntensity">Area intensity</label><output id="fillValue">2.0</output></div>
             <input id="fillIntensity" type="range" min="0" max="5" step="0.1" value="2">
-            <div class="range-heading"><label for="rimIntensity">Rim intensity</label><output id="rimValue">3.0</output></div>
-            <input id="rimIntensity" type="range" min="0" max="6" step="0.1" value="3">
           </section>
 
           <section class="control-group">
@@ -134,12 +123,10 @@
               <option value="baseColor">Base Color / Albedo</option>
               <option value="roughness">Roughness</option>
               <option value="metalness">Metallic</option>
-              <option value="normal">Normal</option>
-              <option value="ao">Ambient Occlusion</option>
               <option value="uv">UV checker · kedua model</option>
               <option value="wire">Wireframe · topologi mesh</option>
             </select>
-            <p class="control-note">Peta PBR berlaku untuk pisau impor. UV checker dan wireframe tampil langsung pada kedua mesh.</p>
+            <p class="control-note">Beauty memakai material asli. Roughness dan Metallic menampilkan nilai material sumber; UV dan wireframe adalah mode inspeksi sementara.</p>
           </section>
 
           <section class="control-group">
@@ -147,10 +134,9 @@
             <div class="light-toggles scene-toggles">
               <label><input id="rifleToggle" type="checkbox" checked> Senapan</label>
               <label><input id="knifeToggle" type="checkbox" checked> Pisau</label>
-              <label><input id="groundToggle" type="checkbox" checked> Ground</label>
-              <label><input id="lightHelperToggle" type="checkbox"> Posisi lampu</label>
+              <label><input id="groundToggle" type="checkbox" checked> Plane.001</label>
             </div>
-            <p class="control-note">Tampilkan atau sembunyikan mesh hasil ekspor Blender dan penanda posisi tiga lampu langsung di viewport.</p>
+            <p class="control-note">Tampilkan atau sembunyikan tiga mesh yang memang ada pada sumber.</p>
           </section>
 
           <div class="action-row">
@@ -165,20 +151,20 @@
       <section class="asset-details">
         <div class="section-title">
           <div><span class="eyebrow">ASSET &amp; MATERIAL PIPELINE</span><h2>Dua model, karakter material berbeda</h2></div>
-          <span class="asset-status" id="assetStatus">Memuat aset GLB dan tekstur PBR...</span>
+          <span class="asset-status" id="assetStatus">Memuat mesh dan material sumber...</span>
         </div>
         <div class="asset-grid">
           <article class="asset-card">
             <span class="asset-index">01 / MODELING SENDIRI</span>
             <h3>Senapan hasil modeling</h3>
-            <p>Mesh <code>Cube.002</code> dari berkas sumber memiliki 2.549 vertex, 2.338 face, UVMap, dan lima material bertekstur yang sudah tertanam. Model ditempatkan pada pedestal kiri.</p>
+            <p>Mesh <code>Cube.002</code> memiliki 2.549 vertex, 2.338 face, UVMap, dan lima material bertekstur dari berkas sumber. Posisi serta orientasinya tidak diubah di canvas.</p>
             <div class="map-list"><span>UV</span><span>Base Color</span><span>5 Material</span></div>
           </article>
           <article class="asset-card">
             <span class="asset-index">02 / MODEL EKSTERNAL</span>
             <h3>Pisau model impor</h3>
-            <p>Mesh <code>Object_2</code> dari hierarki <code>Sketchfab_model</code> memiliki UVMap. Albedo sumber dilengkapi peta roughness, metallic, normal, dan AO yang dibuat untuk praktikum ini.</p>
-            <div class="map-list"><span>Albedo</span><span>Roughness</span><span>Metallic</span><span>Normal</span><span>AO</span></div>
+            <p>Mesh <code>Object_2</code> dari hierarki <code>Sketchfab_model</code> memiliki UVMap dan tiga material. Canvas memakai tekstur serta nilai material yang sudah ada dalam GLB.</p>
+            <div class="map-list"><span>UV</span><span>Base Color</span><span>Roughness</span><span>Metallic</span></div>
           </article>
         </div>
       </section>
@@ -190,14 +176,14 @@
         </div>
         <div class="theory-grid">
           <article class="theory-card"><span>01</span><h3>Modeling &amp; UV</h3><p>Model dibuat dari geometri yang disusun menjadi satu objek dengan bentuk dan siluet jelas. UV unwrap memberi setiap vertex koordinat (u, v) agar tekstur 2D menempel terarah pada permukaan.</p></article>
-          <article class="theory-card"><span>02</span><h3>Material PBR</h3><p>Albedo menyimpan warna, roughness mengatur sebaran highlight, metallic mengatur respons logam, normal menambahkan detail permukaan, dan AO mempertegas kontak serta celah.</p></article>
+          <article class="theory-card"><span>02</span><h3>Material sumber</h3><p>Albedo menampilkan tekstur warna dari GLB. Roughness dan Metallic memakai nilai yang tersimpan pada material sumber. Mode inspeksi membantu melihatnya tanpa mengubah berkas.</p></article>
           <article class="theory-card"><span>03</span><h3>Camera &amp; framing</h3><p>Focal length memengaruhi field of view dan perspektif. Tinggi, target, sudut, proyeksi, serta ruang negatif diatur supaya kedua model terbaca sebagai fokus utama.</p></article>
-          <article class="theory-card"><span>04</span><h3>Three-point lighting</h3><p>Key membentuk volume utama, fill mengangkat bayangan, rim memisahkan siluet dari latar. Ground menerima bayangan untuk memberi skala dan kedalaman.</p></article>
+          <article class="theory-card"><span>04</span><h3>Light &amp; Area</h3><p>Viewer mengikuti posisi Point Light dan Area Light dari Blender. Plane.001 menerima bayangan. Intensitas dan warna cahaya bisa diuji lewat panel tanpa menambah mesh scene.</p></article>
         </div>
         <div class="render-note">
           <span class="render-icon">▣</span>
-          <p><b>Canvas adalah render 3D interaktif dari mesh Blender.</b> Berkas <code>grafkom2.blend</code> juga siap dirender dengan Eevee melalui F12. Hasil render Blender tersedia terpisah sebagai <a href="./final_render.png" target="_blank" rel="noopener">final_render.png</a>.</p>
-          <a href="./Penjelasan.MD#6-final-render-blender">Lihat panduan render →</a>
+          <p><b>Canvas menampilkan isi model sumber, bukan gambar render.</b> Buka <code>grafkom2.blend</code> di Blender dan tekan F12 untuk merender file aslinya dengan Eevee.</p>
+          <a href="./Penjelasan.MD#rendering">Lihat panduan render →</a>
         </div>
       </section>
 
@@ -212,6 +198,17 @@
 
     <footer class="footer-bar"><span>Praktikum 09 · Grafika Komputer</span><span>Three.js real-time preview · Blender untuk final render</span></footer>
   </div>
-  <script type="module" src="./main.js"></script>
+  <script>
+    window.addEventListener('error', (event) => {
+      const badge = document.getElementById('statusBadge');
+      const panel = document.getElementById('sceneError');
+      if (!badge || !panel || badge.textContent.includes('AKTIF')) return;
+      badge.textContent = 'VIEWPORT GAGAL DIMUAT';
+      panel.hidden = false;
+      panel.textContent = 'Viewport 3D gagal dimuat: ' + (event.message || 'periksa browser dan server lokal');
+    }, true);
+  </script>
+  <script defer src="./modelData.js?v=6448300"></script>
+  <script defer src="./viewer.bundle.js?v=sanitized-names"></script>
 </body>
 </html>
