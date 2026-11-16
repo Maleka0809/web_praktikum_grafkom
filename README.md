@@ -35,7 +35,7 @@ Website praktikum interaktif menggunakan HTML, CSS, dan JavaScript tanpa React.
 - `praktikum_6/` — Praktikum 06 (Framework WebGL / Three.js)
 - `praktikum_7/` — Praktikum 07 (Animasi Kompleks & Hierarchical Scene 3D)
 - `praktikum_8/` — Praktikum 08 (Blender Fundamental & 3D Modeling)
-- `praktikum_9/` — Praktikum 09
+- `praktikum_9/` — Praktikum 09 (scene Blender, dua model, PBR, kontrol kamera dan lighting, render Eevee)
 - `ETS/` — Evaluasi Tengah Semester (All-in-One Studio: WebGL 2.0 Native, GLSL Shader Lab, & Three.js 3D Studio)
 
 ## Cara Menjalankan

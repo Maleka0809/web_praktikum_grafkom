@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Praktikum 09: studio scene 3D Blender dengan modeling, UV, tekstur PBR, pencahayaan, kamera, dan panduan render.">
+  <title>Praktikum 09 — Blender Scene, Camera &amp; Lighting</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <a href="../index.html" class="brand"><span class="brand-mark">G</span> Grafika<span>Komputer</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../halaman_awal/halaman_praktikum.html" class="active">Praktikum</a>
+        <a href="../halaman_awal/kontak_kami.html">Kontak Kami</a>
+      </div>
+    </nav>
 
+    <header class="page-header">
+      <div>
+        <div class="eyebrow">PRAKTIKUM 09 · BLENDER SCENE PRODUCTION</div>
+        <h1>3D Scene Studio <span>Camera &amp; Lighting</span></h1>
+        <p>Diorama dua model dari <code>grafkom2.blend</code>: senapan hasil modeling sendiri dan pisau impor, dengan UV, material PBR, kamera, pencahayaan tiga titik, dan hasil render Blender.</p>
+        <div class="header-links">
+          <a class="text-link" href="../halaman_awal/halaman_praktikum.html">← Daftar Praktikum</a>
+          <a class="text-link" href="./Penjelasan.MD">Buka penjelasan lengkap ↗</a>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge" role="status"><span class="status-dot"></span> MEMUAT SCENE...</div>
+    </header>
+
+    <section class="asset-banner">
+      <div>
+        <span class="eyebrow">BERKAS SUMBER BLENDER</span>
+        <h2>grafkom2_studio.blend <span class="badge">Scene final</span></h2>
+        <p>Scene final disusun dari dua model pada <code>grafkom2.blend</code>. Canvas memuat ekspor GLB dari scene yang sama untuk menguji komposisi, material, kamera, dan pencahayaan.</p>
+      </div>
+      <a class="button button-outline" href="./grafkom2_studio.blend" download>↓ Unduh scene final .blend</a>
+    </section>
+
+    <main>
+      <div class="workspace">
+        <section class="canvas-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">INTERACTIVE VIEWPORT</span>
+              <h2>Diorama Senapan &amp; Pisau · PBR Preview</h2>
+            </div>
+            <span class="viewport-hint">Drag: orbit <i>·</i> Scroll: zoom <i>·</i> Right drag: pan</span>
+          </div>
+          <div class="scene-wrap">
+            <div class="scene-overlay">
+              <button class="view-button active" data-view="iso">ISO</button>
+              <button class="view-button" data-view="front">FRONT</button>
+              <button class="view-button" data-view="side">SIDE</button>
+              <button class="view-button" data-view="top">TOP</button>
+            </div>
+            <div id="sceneContainer" aria-label="Interactive 3D diorama preview"></div>
+            <div class="scene-caption"><span class="live-dot"></span> LIVE VIEWPORT <span id="renderInfo">WEBGL · PBR</span></div>
+            <div class="scene-error" id="sceneError" hidden></div>
+          </div>
+
+          <div class="hud-grid">
+            <div class="hud-card"><span>CAMERA</span><b id="hudCamera">Perspective · 50 mm</b></div>
+            <div class="hud-card"><span>FIELD OF VIEW</span><b id="hudFov">39.6°</b></div>
+            <div class="hud-card"><span>LIGHT RIG</span><b id="hudLighting">3-point · ON</b></div>
+            <div class="hud-card"><span>PBR CHANNELS</span><b id="hudPbr">Base · Rough · Metal · Normal · AO</b></div>
+          </div>
+
+          <div class="model-legend">
+            <div><span class="legend-swatch swatch-custom"></span><span><b>01 · SENAPAN</b><small>Model sendiri · UV + tekstur dalam .blend</small></span></div>
+            <div><span class="legend-swatch swatch-asset"></span><span><b>02 · PISAU</b><small>Model impor · GLB + peta PBR pelengkap</small></span></div>
+          </div>
+        </section>
+
+        <aside class="control-panel">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">SCENE CONTROLS</span><h2>Pengaturan Studio</h2></div>
+          </div>
+
+          <section class="control-group">
+            <h3><span class="section-number">01</span> Kamera &amp; Proyeksi</h3>
+            <label class="field-label" for="cameraMode">Mode kamera</label>
+            <select id="cameraMode">
+              <option value="perspective">Perspective</option>
+              <option value="orthographic">Orthographic</option>
+            </select>
+            <div class="range-heading"><label for="focalLength">Focal length</label><output id="focalValue">50 mm</output></div>
+            <input id="focalLength" type="range" min="24" max="85" step="1" value="50">
+            <div class="range-heading"><label for="cameraHeight">Tinggi kamera</label><output id="heightValue">8.1</output></div>
+            <input id="cameraHeight" type="range" min="2" max="12" step="0.1" value="8.1">
+            <p class="control-note">Sensor 36 mm · FOV horizontal dihitung dari focal length.</p>
+          </section>
+
+          <section class="control-group">
+            <h3><span class="section-number">02</span> Lighting rig</h3>
+            <label class="select-label" for="lightPreset">Preset pencahayaan</label>
+            <select id="lightPreset">
+              <option value="studio">Studio softbox</option>
+              <option value="warm">Golden hour</option>
+              <option value="neon">Cyan / magenta</option>
+            </select>
+            <div class="light-toggles">
+              <label><input id="keyToggle" type="checkbox" checked><span class="toggle-mark"></span> Key</label>
+              <label><input id="fillToggle" type="checkbox" checked><span class="toggle-mark"></span> Fill</label>
+              <label><input id="rimToggle" type="checkbox" checked><span class="toggle-mark"></span> Rim</label>
+            </div>
+            <div class="range-heading"><label for="keyIntensity">Key intensity</label><output id="keyValue">4.0</output></div>
+            <input id="keyIntensity" type="range" min="0" max="8" step="0.1" value="4">
+            <div class="range-heading"><label for="fillIntensity">Fill intensity</label><output id="fillValue">2.0</output></div>
+            <input id="fillIntensity" type="range" min="0" max="5" step="0.1" value="2">
+            <div class="range-heading"><label for="rimIntensity">Rim intensity</label><output id="rimValue">3.0</output></div>
+            <input id="rimIntensity" type="range" min="0" max="6" step="0.1" value="3">
+          </section>
+
+          <section class="control-group">
+            <h3><span class="section-number">03</span> PBR inspection</h3>
+            <label class="select-label" for="channelSelect">Lihat channel material</label>
+            <select id="channelSelect">
+              <option value="beauty">Beauty · semua channel</option>
+              <option value="baseColor">Base Color / Albedo</option>
+              <option value="roughness">Roughness</option>
+              <option value="metalness">Metallic</option>
+              <option value="normal">Normal</option>
+              <option value="ao">Ambient Occlusion</option>
+            </select>
+            <p class="control-note">Channel preview mengisolasi tekstur model impor agar setiap map mudah diperiksa.</p>
+          </section>
+
+          <div class="action-row">
+            <button id="orbitButton" class="button button-primary">▶ Putar kamera</button>
+            <button id="resetButton" class="button button-outline">Reset</button>
+          </div>
+          <div class="keyboard-help"><b>Shortcut</b><span><kbd>1–4</kbd> preset kamera</span><span><kbd>C</kbd> proyeksi</span><span><kbd>L</kbd> orbit kamera</span><span><kbd>R</kbd> reset studio</span></div>
+        </aside>
+      </div>
+
+      <section class="asset-details">
+        <div class="section-title">
+          <div><span class="eyebrow">ASSET &amp; MATERIAL PIPELINE</span><h2>Dua model, karakter material berbeda</h2></div>
+          <span class="asset-status" id="assetStatus">Memuat aset GLB dan tekstur PBR...</span>
+        </div>
+        <div class="asset-grid">
+          <article class="asset-card">
+            <span class="asset-index">01 / MODELING SENDIRI</span>
+            <h3>Senapan hasil modeling</h3>
+            <p>Mesh <code>Cube.002</code> dari berkas sumber memiliki 2.549 vertex, 2.338 face, UVMap, dan lima material bertekstur yang sudah tertanam. Model ditempatkan pada pedestal kiri.</p>
+            <div class="map-list"><span>UV</span><span>Base Color</span><span>5 Material</span></div>
+          </article>
+          <article class="asset-card">
+            <span class="asset-index">02 / MODEL EKSTERNAL</span>
+            <h3>Pisau model impor</h3>
+            <p>Mesh <code>Object_2</code> dari hierarki <code>Sketchfab_model</code> memiliki UVMap. Albedo sumber dilengkapi peta roughness, metallic, normal, dan AO yang dibuat untuk praktikum ini.</p>
+            <div class="map-list"><span>Albedo</span><span>Roughness</span><span>Metallic</span><span>Normal</span><span>AO</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="theory-section">
+        <div class="section-title">
+          <div><span class="eyebrow">CATATAN PRAKTIKUM</span><h2>Konsep, proses, dan hasil yang dituju</h2></div>
+          <a class="text-link" href="./Penjelasan.MD">Dokumentasi detail ↗</a>
+        </div>
+        <div class="theory-grid">
+          <article class="theory-card"><span>01</span><h3>Modeling &amp; UV</h3><p>Model dibuat dari geometri yang disusun menjadi satu objek dengan bentuk dan siluet jelas. UV unwrap memberi setiap vertex koordinat (u, v) agar tekstur 2D menempel terarah pada permukaan.</p></article>
+          <article class="theory-card"><span>02</span><h3>Material PBR</h3><p>Albedo menyimpan warna, roughness mengatur sebaran highlight, metallic mengatur respons logam, normal menambahkan detail permukaan, dan AO mempertegas kontak serta celah.</p></article>
+          <article class="theory-card"><span>03</span><h3>Camera &amp; framing</h3><p>Focal length memengaruhi field of view dan perspektif. Tinggi, target, sudut, proyeksi, serta ruang negatif diatur supaya kedua model terbaca sebagai fokus utama.</p></article>
+          <article class="theory-card"><span>04</span><h3>Three-point lighting</h3><p>Key membentuk volume utama, fill mengangkat bayangan, rim memisahkan siluet dari latar. Ground menerima bayangan untuk memberi skala dan kedalaman.</p></article>
+        </div>
+        <div class="render-note">
+          <span class="render-icon">▣</span>
+          <p><b>Render final dibuat di Blender Eevee.</b> Lihat <a href="./final_render.png" target="_blank" rel="noopener">final_render.png</a> atau buka <code>grafkom2_studio.blend</code> untuk mengatur ulang scene dan merender kembali.</p>
+          <a href="./Penjelasan.MD#6-final-render-blender">Lihat panduan render →</a>
+        </div>
+        <figure class="final-render-preview">
+          <a href="./final_render.png" target="_blank" rel="noopener"><img src="./final_render.png" alt="Render Eevee scene senapan dan pisau pada dua pedestal dengan pencahayaan studio"></a>
+          <figcaption>Final render Blender Eevee · 1600 × 900 · AgX</figcaption>
+        </figure>
+      </section>
+
+      <section class="asset-details" aria-labelledby="designConceptTitle">
+        <div class="section-title"><div><span class="eyebrow">KONSEP VISUAL WEB</span><h2 id="designConceptTitle">Font dan tampilan studio</h2></div></div>
+        <div class="asset-grid">
+          <article class="asset-card"><span class="asset-index">TIPOGRAFI</span><h3>Jelas saat membaca dan mengatur</h3><p>Font utama Inter dengan fallback system sans-serif menjaga judul, paragraf, dan tombol tetap mudah dibaca. Angka kamera, nilai cahaya, dan label teknis memakai monospace agar perubahan parameter terlihat stabil.</p></article>
+          <article class="asset-card"><span class="asset-index">WARNA &amp; TATA LETAK</span><h3>Nuansa studio digital</h3><p>Latar biru gelap menempatkan render sebagai fokus. Cyan menandai kontrol aktif dan lampu rim, ungu menghubungkan halaman dengan praktikum lain. Canvas besar di kiri, panel kendali di kanan, lalu teori dan aset di bawah.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar"><span>Praktikum 09 · Grafika Komputer</span><span>Three.js real-time preview · Blender untuk final render</span></footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
