@@ -15,7 +15,7 @@
 | **Engine & Pipeline** | Unity `6000.6.11f1` — Universal Render Pipeline (URP) `17.6.0` |
 | **Repositori Project Unity** | [https://github.com/Maleka0809/final_praktikum_GrafikaKomputer](https://github.com/Maleka0809/final_praktikum_GrafikaKomputer) |
 | **Repositori Laporan / Web** | [https://github.com/Maleka0809/web_praktikum_grafkom](https://github.com/Maleka0809/web_praktikum_grafkom) |
-| **Unduhan Build Aplikasi (Windows)** | [FP_grafkom_kel12.exe](https://github.com/Maleka0809/web_praktikum_grafkom/blob/main/EAS/FP_grafkom_kel12.exe) (`EAS/FP_grafkom_kel12.exe`) |
+| **Unduhan Build Aplikasi (Windows)** | [EAS/FP-windows_apk/](https://github.com/Maleka0809/web_praktikum_grafkom/tree/main/EAS/FP-windows_apk) (`EAS/FP-windows_apk/FP_grafkom_kel12.exe`) |
 | **Video Demo (Google Drive)** | [Tonton Video Demo Final Project](https://drive.google.com/drive/folders/1CgrxNa2l6Db2h3wSSWGQ2rrbEsrhPewC?usp=sharing) |
 
 ---
@@ -247,8 +247,8 @@ Pengujian dilakukan pada perangkat, resolusi, posisi kamera (`Shot_Luar` / `Shot
   - `com.unity.ugui` (`2.6.0`)
 
 ### 9.2 Cara Menjalankan dari Build Aplikasi (Tanpa Unity)
-1. Unduh file build executable: [FP_grafkom_kel12.exe](https://github.com/Maleka0809/web_praktikum_grafkom/blob/main/EAS/FP_grafkom_kel12.exe) *(atau ekstrak paket build lengkap apabila menyertakan folder `*_Data` dan `UnityPlayer.dll`)*.
-2. Jalankan `FP_grafkom_kel12.exe` di Windows.
+1. Unduh folder build lengkap: [EAS/FP-windows_apk/](https://github.com/Maleka0809/web_praktikum_grafkom/tree/main/EAS/FP-windows_apk) (termasuk `FP_grafkom_kel12_Data/`, `MonoBleedingEdge/`, dan `UnityPlayer.dll`).
+2. Jalankan `FP_grafkom_kel12.exe` di dalam folder tersebut pada Windows.
 3. Gunakan kontrol pada **Bagian 5.1** (panel panduan tampil otomatis di sudut kiri atas, tekan `H` untuk menyembunyikan).
 
 ### 9.3 Cara Membuka & Menjalankan di Unity Editor
