@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EAS Grafika Komputer: Final Project Unity URP — Bikini Bottom, Treedome Sandy & Jellyfish Fields. Penjelasan scene, material, lighting, interaksi, Shader Graph, VFX, post-processing, dan optimasi.">
+    <title>EAS — Unity Interactive 3D Scene: Bikini Bottom</title>
+    <link rel="stylesheet" href="../halaman_awal/praktikum.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div class="bg-ambient-orb orb-1"></div>
+    <div class="bg-ambient-orb orb-2"></div>
+    <div class="bg-ambient-orb orb-3"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">💻</span>Grafika<span>Komputer</span>
+            </a>
+            <div class="nav-menu">
+                <a href="../index.html">Home</a>
+                <a href="../halaman_awal/halaman_praktikum.html" class="active">Praktikum</a>
+                <a href="../halaman_awal/kontak_kami.html">Kontak Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="eas-hero">
+            <div>
+                <div class="badge"><span class="sparkle">✦</span> EAS · EF234504 GRAFIKA KOMPUTER · FINAL PROJECT</div>
+                <h1>Unity Interactive 3D Scene <span>Bikini Bottom</span></h1>
+                <p>Scene 3D bawah laut bertema <b>Bikini Bottom</b>: kawasan kota dengan rumah-rumah ikonik, <b>Treedome milik Sandy</b> yang bisa dimasuki sampai ke dalam rumah pohon, dan padang <b>Jellyfish Fields</b> dengan ubur-ubur yang bisa ditangkap. Dibangun di <b>Unity 6 (6000.6) + Universal Render Pipeline</b> dan menggabungkan materi Pertemuan 12–15: penyusunan scene, lighting, material PBR, post-processing, Shader Graph, VFX, dan optimasi.</p>
+                <div class="meta-row">
+                    <span class="meta-pill">Engine <b>Unity 6000.6.11f1</b></span>
+                    <span class="meta-pill">Pipeline <b>URP 17.6</b></span>
+                    <span class="meta-pill">Scene <b>Assets/Scenes/SampleScene.unity</b></span>
+                    <span class="meta-pill">Target <b>PC Windows · 60 FPS</b></span>
+                </div>
+                <div class="hero-buttons" style="margin-top: 26px;">
+                    <a href="#ketentuan-1" class="btn btn-primary"><span>Lihat Penjelasan</span></a>
+                    <a href="#galeri" class="btn btn-secondary">Galeri Screenshot</a>
+                    <a href="../halaman_awal/halaman_praktikum.html" class="btn btn-secondary">← Daftar Praktikum</a>
+                </div>
+            </div>
+            <div class="eas-hero-img"><figure class="shot" data-full="assets/img/hero_scene.jpg"><img src="assets/img/hero_scene.jpg" alt="Shot utama scene" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Shot utama scene</b><span>Tampilan terbaik scene (mis. Treedome dari luar, siang) dari Game view.</span><code>EAS/assets/img/hero_scene.jpg</code></div><figcaption><b>Shot utama scene</b> — Tampilan terbaik scene (mis. Treedome dari luar, siang) dari Game view.</figcaption></figure></div>
+        </section>
+
+        <nav class="toc" aria-label="Daftar isi">
+            <a href="#ketentuan-1">1 · Kelompok</a>
+            <a href="#ketentuan-2">2 · Scene &amp; Aset</a>
+            <a href="#ketentuan-3">3 · Material</a>
+            <a href="#ketentuan-4">4 · Lighting</a>
+            <a href="#ketentuan-5">5 · Interaksi</a>
+            <a href="#ketentuan-6">6 · Shader &amp; VFX</a>
+            <a href="#ketentuan-7">7 · Post-processing</a>
+            <a href="#ketentuan-8">8 · Optimasi</a>
+            <a href="#ketentuan-9">9 · Luaran</a>
+            <a href="#galeri">Galeri</a>
+        </nav>
+
+        <!-- ================= 1. KELOMPOK ================= -->
+        <section class="req-block" id="ketentuan-1">
+            <div class="req-head">
+                <div class="req-num">1</div>
+                <div>
+                    <h2>Ketentuan Kelompok</h2>
+                    <p>Proyek dikerjakan berdua, memakai Unity dengan Universal Render Pipeline.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> maksimal 3 orang, setiap anggota punya kontribusi jelas dan bisa menjelaskan implementasinya, wajib Unity URP.</div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>👥 Anggota</h3>
+                    <ul>
+                        <li><b>Maleka Ghaniya</b> — NRP 5025241189</li>
+                        <li><b>Jahhaza Assiqooyah Nurul Hidayah</b> — NRP 5025241019</li>
+                    </ul>
+                    <div class="where">Pipeline aktif: <code>Assets/Settings/PC_RPAsset.asset</code> + <code>PC_Renderer.asset</code> (Project Settings → Graphics / Quality).</div>
+                </div>
+                <div class="info-card">
+                    <h3>🧩 Pembagian area kerja</h3>
+                    <ul>
+                        <li><b>Area Kota Bikini Bottom</b> — terrain pasir, jalan spline, rumah Nanas, Batu Patrick, rumah Squidward, Krusty Krab, Chum Bucket, Flying Dutchman + asap VFX, kontrol siang/malam <kbd>T</kbd>. Script di <code>Assets/</code> (root) dan <code>Assets/Scripts/</code>.</li>
+                        <li><b>Area Treedome &amp; Jellyfish Fields</b> — kubah Sandy, rumah pohon + interior, air mancur, roda lari, padang ubur-ubur, seluruh sistem interaksi, Shader Graph, HUD performa. Semua di <code>Assets/_BikiniBottom/</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. SCENE & ASET ================= -->
+        <section class="req-block" id="ketentuan-2">
+            <div class="req-head">
+                <div class="req-num">2</div>
+                <div>
+                    <h2>Scene dan Aset 3D</h2>
+                    <p>Satu lingkungan utuh dengan tiga zona yang tersambung oleh jalan: kota, kubah Treedome, dan Jellyfish Fields.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> objek utama + pendukung + detail sesuai tema, komposisi &amp; jalur eksplorasi jelas, kombinasi model buatan sendiri di Blender dan aset eksternal, cantumkan sumber &amp; lisensi.</div>
+
+            <div class="grid-3">
+                <div class="info-card">
+                    <h3>🌳 Objek utama</h3>
+                    <p>Treedome Sandy: kubah kaca, pohon ek dengan rumah pohon, airlock, roda lari, meja piknik, air mancur. Interior rumah pohon lengkap (kasur, rak buku, lampu, jendela laut).</p>
+                    <div class="where">Prefab <code>_BikiniBottom/Prefabs/P_Treedome.prefab</code>, di Hierarchy: <code>Treedome_Sandy</code>.</div>
+                </div>
+                <div class="info-card">
+                    <h3>🏘️ Objek pendukung</h3>
+                    <p>Rumah Nanas SpongeBob, batu Patrick, rumah Squidward, Krusty Krab, Chum Bucket, karang, rumput laut, bunga langit, batu sungai, dan jalan spline yang mengikuti kontur terrain.</p>
+                    <div class="where">Hierarchy: <code>KrustyK…</code>, <code>pineapp…</code>, <code>Chum_B…</code>, <code>Terrain</code>, <code>Spline</code> (dibantu <code>SnapSplineToTerrain.cs</code>).</div>
+                </div>
+                <div class="info-card">
+                    <h3>🪼 Detail tema</h3>
+                    <p>Jellyfish Fields: bukit bertingkat, karang bercabang &amp; lengkung, anemon, bulu babi, bunga putih, rumput 3D ribuan rumpun, papan "Jellyfish Fields", dan ubur-ubur yang melayang.</p>
+                    <div class="where">Prefab <code>Area_SandyJellyfishFields.prefab</code>, Hierarchy: <code>JellyfishFields</code>, <code>UburUbur</code>, <code>KarangUtama</code>, <code>BuluBabi</code>.</div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>🛠️ Pemodelan buatan kelompok (Blender)</h3>
+                    <ul>
+                        <li>Karang, anemon, bulu babi, rumput, bunga, bukit bertingkat Jellyfish Fields → dibuat dari nol dengan <code>Blender/build_jellyfish_fields.py</code>.</li>
+                        <li>Lampu taman Sandy, sakelar, pohon, rumput laut, karang ungu → <code>build_sandy_assets.py</code> (<code>Models/SandyArea/*.fbx</code>).</li>
+                        <li>Interior rumah pohon &amp; jendela → <code>build_tree_interior.py</code>, <code>build_tree_window.py</code> (<code>TreeInterior.blend</code>).</li>
+                        <li>Karang SpongeBob (<code>CORAL_SPONGEBOB.fbx</code> + <code>coral_bake.png</code>) dan rumput (<code>grass.fbx</code>) dimodelkan &amp; di-bake sendiri.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🧭 Komposisi &amp; jalur eksplorasi</h3>
+                    <p>Pemain mulai di kota, mengikuti jalan pasir menuju kubah Treedome (landmark tengah yang terlihat dari jauh karena kaca berkilau). Masuk lewat airlock → taman dalam kubah → pintu pohon → interior. Di sisi lain kubah terbentang Jellyfish Fields yang lebih terbuka. Skala rumah dan pohon dibuat proporsional terhadap tinggi mata pemain (<code>CharacterController</code>).</p>
+                    <div class="where">Kamera komposisi di <code>_KameraShot</code>: <code>Shot_Luar</code>, <code>Shot_DalamKubah</code>, <code>Shot_PintuPohon</code>, <code>Shot_Interior</code>, <code>Shot_JellyfishFields</code>.</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 14px; font-size: 1.15rem;">📜 Sumber &amp; lisensi aset eksternal</h3>
+            <div class="table-wrap">
+                <table class="eas-table">
+                    <thead><tr><th>Aset</th><th>Sumber</th><th>Lisensi</th><th>Lokasi di project</th></tr></thead>
+                    <tbody>
+                        <tr><td>Sandy's Treedome (BFBBR)</td><td>Sketchfab — SMF Features Developed From Cheryl Hill</td><td>CC-BY-4.0</td><td><code>_BikiniBottom/Models/Treedome</code></td></tr>
+                        <tr><td>TSCP Jellyfish Fields Sign</td><td>Sketchfab — SMF Features Developed From Cheryl Hill</td><td>CC-BY-4.0</td><td><code>Models/JellyfishFields/JF_Sign.fbx</code></td></tr>
+                        <tr><td>Jellyfish – Spongebob bfbbr</td><td>Sketchfab — romyblox</td><td>CC-BY-4.0</td><td><code>Models/JellyfishFields/JF_Jellyfish.fbx</code></td></tr>
+                        <tr><td>Krusty Krab sign, Pineapple house, Flying Dutchman</td><td>Sketchfab (seri BFBB / BFBBR)</td><td>Sesuai halaman model (CC-BY)</td><td><code>Assets/Texture/bfbb*</code></td></tr>
+                        <tr><td>Patrick's House, Squidward's House</td><td>Sketchfab (SpongeBob HeroPants map objects)</td><td>Sesuai halaman model</td><td><code>Assets/Texture/sponge-bob-hero-pants-*</code></td></tr>
+                        <tr><td>Chum Bucket</td><td>Sketchfab (TSCP)</td><td>Sesuai halaman model</td><td><code>Assets/Texture/tscp-chum-bucket</code></td></tr>
+                        <tr><td>sandy_gravel_02 (diffuse + displacement 4K)</td><td>Poly Haven</td><td>CC0</td><td><code>Assets/Texture/sandy_gravel_02_*</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note"><b>Catatan:</b> karakter dan bangunan SpongeBob adalah IP Nickelodeon; model fan-made di atas dipakai untuk keperluan tugas kuliah non-komersial dengan kredit ke pembuatnya.</div>
+        </section>
+
+        <!-- ================= 3. MATERIAL ================= -->
+        <section class="req-block" id="ketentuan-3">
+            <div class="req-head">
+                <div class="req-num">3</div>
+                <div>
+                    <h2>Material dan Texturing</h2>
+                    <p>Material URP Lit dipisah per karakter permukaan, dengan map PBR buatan sendiri dan dari aset eksternal.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> material URP sesuai karakter permukaan (kayu, batu, logam, kaca), texturing sendiri + PBR maps eksternal, map Base Color/Normal/Metallic/Smoothness disetel benar, UV &amp; tiling konsisten.</div>
+
+            <div class="table-wrap">
+                <table class="eas-table">
+                    <thead><tr><th>Permukaan</th><th>Material</th><th>Map yang dipakai</th><th>Penyetelan</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="chip green">Kayu</span></td><td><code>TD_RI_LantaiPapan</code>, <code>TD_RI_DindingKayu</code>, <code>TD_MejaBangku</code>, <code>TD_PintuPohon</code></td><td><code>T_KayuPapan_Albedo/Normal/MetalSmooth</code>, <code>T_KayuHalus_*</code> (buatan sendiri, <code>Tools/make_wood_textures.py</code>)</td><td>Metallic 0, smoothness rendah dari alpha MetalSmooth, tiling mengikuti arah serat papan</td></tr>
+                        <tr><td><span class="chip purple">Batu / Pasir</span></td><td><code>TD_AirMancur_Batu</code>, <code>TD_PasirKerikil_Eksternal</code>, <code>M_Rock</code>, <code>M_Sand</code></td><td><code>T_Gravel_Albedo/Normal/Height/MetalSmooth</code>, <code>sand_diffuse</code> + <code>sand_normal</code>, <code>sandy_gravel_02</code> (Poly Haven)</td><td>Normal map ditandai <i>Normal map</i> di importer, tiling diperbesar di terrain agar butir pasir tidak melar</td></tr>
+                        <tr><td><span class="chip cyan">Logam</span></td><td><code>TD_Airlock_Kuningan</code>, <code>TD_RI_Tembaga</code>, <code>TD_RI_Logam</code>, <code>M_DomeMetal</code></td><td>Base Color + normal <code>MI_STH_Rim_*_normal</code></td><td>Metallic ≈ 1, smoothness tinggi, pantulan dari <code>ReflectionProbe_Kubah</code></td></tr>
+                        <tr><td><span class="chip pink">Kaca</span></td><td><code>TD_KacaKubah</code>, <code>TD_Airlock_Kaca</code>, <code>TD_RI_KacaJendela</code></td><td><code>T_KacaKubah_Noda</code> (noda/goresan buatan sendiri)</td><td>Surface Type <i>Transparent</i>, alpha rendah, smoothness tinggi → highlight matahari terbaca</td></tr>
+                        <tr><td><span class="chip green">Kain / organik</span></td><td><code>TD_RI_Kasur</code>, <code>TD_RI_Selimut</code>, <code>TD_KulitPohon</code>, <code>TD_DaunPohon</code></td><td>Base Color + normal <code>MI_STH_Tree_normal</code></td><td>Smoothness rendah supaya kesan kain/kulit kayu matte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="where">Folder <code>Assets/_BikiniBottom/Materials/Treedome</code> &amp; <code>/JellyfishFields</code>, tekstur di <code>Assets/_BikiniBottom/Textures</code>. Map PBR (Normal, MetalSmooth) dihasilkan oleh <code>Tools/make_pbr_maps.py</code> dari albedo buatan sendiri.</div>
+        </section>
+
+        <!-- ================= 4. LIGHTING ================= -->
+        <section class="req-block" id="ketentuan-4">
+            <div class="req-head">
+                <div class="req-num">4</div>
+                <div>
+                    <h2>Lighting dan Suasana Visual</h2>
+                    <p>Dua suasana: <b>Siang bawah laut</b> yang cerah kebiruan dan <b>Malam dramatis</b> dengan lampu lokal menyala. Bisa diganti saat aplikasi berjalan.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> Directional + Point/Spot, hierarki main–pendukung–accent, shadow &amp; environment lighting, baked/mixed dijelaskan, dua kondisi lighting yang bisa diganti saat runtime.</div>
+
+            <div class="grid-3">
+                <div class="info-card">
+                    <h3>☀️ Main light</h3>
+                    <p><code>Directional Light</code> (matahari). Siang: warna krem hangat, intensitas 1.2, sudut 50°. Malam: biru, intensitas 0.2, diputar ke 150° seperti cahaya bulan. Bayangan soft, 4 cascade (baseline) / 2 cascade (optimasi).</p>
+                </div>
+                <div class="info-card">
+                    <h3>💡 Pendukung</h3>
+                    <p>Point light di lampu taman Sandy (<code>LampuTaman</code>), lampu interior (<code>Lampu_Gantung</code>, <code>Lampu_Interior</code>, <code>Lampu_Tidur</code>), dan <code>LampuMalam_JellyfishFields</code>. Ambient trilight (sky/equator/ground) + <code>ReflectionProbe_Kubah</code>.</p>
+                </div>
+                <div class="info-card">
+                    <h3>✨ Accent</h3>
+                    <p>Spot light aksen air mancur (menyala saat mesin aktif), <code>PinkGlow_0–2</code> di Jellyfish Fields, dan <code>RimGlow_AutoLight</code> di Flying Dutchman yang warnanya disinkronkan dengan shader rim glow (<code>DutchmanRimLight.cs</code>).</p>
+                </div>
+            </div>
+
+            <div class="compare">
+                <figure class="shot" data-full="assets/img/lighting_siang.jpg"><img src="assets/img/lighting_siang.jpg" alt="Kondisi SIANG" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Kondisi SIANG</b><span>Posisi kamera sama, suasana siang.</span><code>EAS/assets/img/lighting_siang.jpg</code></div><figcaption><b>Kondisi SIANG</b> — Posisi kamera sama, suasana siang.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/lighting_malam.jpg"><img src="assets/img/lighting_malam.jpg" alt="Kondisi MALAM" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Kondisi MALAM</b><span>Posisi kamera sama setelah tekan N/T (lampu lokal menyala).</span><code>EAS/assets/img/lighting_malam.jpg</code></div><figcaption><b>Kondisi MALAM</b> — Posisi kamera sama setelah tekan N/T (lampu lokal menyala).</figcaption></figure>
+            </div>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>🔁 Cara ganti kondisi saat runtime</h3>
+                    <ul>
+                        <li><kbd>T</kbd> → <code>DayNightController.cs</code> (root Assets): blend halus matahari, rotasi, ambient intensity, tint &amp; exposure skybox (salinan runtime supaya aset asli tidak berubah), lalu <code>DynamicGI.UpdateEnvironment()</code>.</li>
+                        <li><kbd>N</kbd> → <code>_BikiniBottom/Scripts/DayNightController.cs</code>: ikut status siang/malam di atas, menyalakan lampu Sandy &amp; <code>nightOnlyLights</code>, serta menukar Volume <code>PP_Day</code> ↔ <code>PP_Night</code>.</li>
+                        <li><code>ReflectionProbeRefresher.cs</code> me-render ulang probe kubah hanya saat suasana berganti.</li>
+                        <li>Tidur di kasur cukup lama (<code>BedInteractable</code>) juga mengganti siang ↔ malam.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🧱 Baked vs realtime (catatan dosen)</h3>
+                    <p>Lighting Settings scene memakai <b>Baked Global Illumination</b> dengan <b>Lighting Mode Shadowmask</b> (mixed). Lampu dekoratif statis yang tidak pernah berubah diset <b>Baked</b> (ada 1 lampu baked di scene). Seluruh lampu yang ikut berubah siang/malam atau bisa dinyalakan pemain sengaja diset <b>Realtime</b>, karena <i>lightmap tidak ikut ter-update</i> ketika lampu realtime diubah. Ambient &amp; skybox memakai <i>Realtime Environment Lighting</i> agar perubahan langit tetap tercermin.</p>
+                    <div class="where">Window → Rendering → Lighting (<code>LS_Final.lighting</code>), komponen Light → Mode.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. INTERAKSI ================= -->
+        <section class="req-block" id="ketentuan-5">
+            <div class="req-head">
+                <div class="req-num">5</div>
+                <div>
+                    <h2>Interaksi Pengguna</h2>
+                    <p>Player first-person dengan collider, lebih dari 10 jenis interaksi, HUD petunjuk kontrol, dan indikator <kbd>[E]</kbd> di tengah layar.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> kontrol keyboard + mouse dengan kamera first/third-person, collider agar tidak tembus, minimal 3 jenis interaksi, petunjuk kontrol &amp; indikator interaksi.</div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>🎮 Kontrol player</h3>
+                    <p><code>FirstPersonController.cs</code> pada objek <code>Player</code> + <code>CharacterController</code>: gravitasi &amp; lompat, tidak menembus lantai, dinding kubah, maupun rumah. <code>PlayerInteractor.cs</code> di <code>PlayerCamera</code> melakukan raycast 3.5 m dari tengah layar.</p>
+                    <div class="where">Hierarchy <code>Player</code> → <code>PlayerCamera</code>. Petunjuk kontrol: <code>ControlsHUD.cs</code> (panel kiri atas, <kbd>H</kbd>).</div>
+                </div>
+                <div class="info-card">
+                    <h3>⌨️ Petunjuk kontrol</h3>
+                    <p>
+                        <kbd>W A S D</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat · <kbd>Mouse</kbd> lihat · <kbd>Esc</kbd> lepas kursor<br>
+                        <kbd>E</kbd> interaksi · <kbd>N</kbd>/<kbd>T</kbd> siang–malam · <kbd>P</kbd> post-processing · <kbd>F</kbd> Depth of Field<br>
+                        <kbd>1</kbd> kamera player · <kbd>2–6</kbd> kamera shot · <kbd>7</kbd>/<kbd>8</kbd> eksperimen lampu/Bloom<br>
+                        <kbd>O</kbd> optimasi ON/OFF · <kbd>B</kbd> benchmark 10 dtk · <kbd>F1</kbd> panel FPS · <kbd>H</kbd> panel kontrol
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 20px;">
+                <table class="eas-table">
+                    <thead><tr><th>Interaksi</th><th>Jenis</th><th>Apa yang terjadi</th><th>Script</th></tr></thead>
+                    <tbody>
+                        <tr><td>Sakelar lampu Sandy</td><td>Menyalakan lampu</td><td>Point light on/off, emission bola lampu berubah, tuas berputar, partikel burst</td><td><code>LightSwitch.cs</code></td></tr>
+                        <tr><td>Pintu airlock &amp; pintu pohon</td><td>Membuka pintu</td><td>Engsel berayun dengan kurva smootherstep; isi rumah terlihat lewat portal kamera</td><td><code>DoorToggle.cs</code>, <code>PortalView.cs</code></td></tr>
+                        <tr><td>Masuk/keluar rumah pohon</td><td>Teleport</td><td>Jalan masuk lewat pintu terbuka → pindah ke interior dengan arah pandang dipetakan mulus</td><td><code>TeleportInteractable.cs</code>, <code>WalkInTeleport.cs</code></td></tr>
+                        <tr><td>Air mancur</td><td>Mengaktifkan mesin</td><td>Semprotan partikel jalan/berhenti, burst, spot light aksen, warna &amp; kecepatan denyut Shader Graph berubah</td><td><code>FountainMachine.cs</code></td></tr>
+                        <tr><td>Roda lari Sandy</td><td>Mengaktifkan mesin</td><td>Roda berakselerasi lalu melambat bertahap</td><td><code>WheelSpinner.cs</code></td></tr>
+                        <tr><td>Bangku piknik &amp; kasur</td><td>Duduk / tidur</td><td>Kamera turun halus; tidur meredupkan layar dan mengganti siang/malam</td><td><code>SeatInteractable.cs</code>, <code>BedInteractable.cs</code></td></tr>
+                        <tr><td>Papan Jellyfish Fields</td><td>Info objek</td><td>Panel informasi muncul/hilang</td><td><code>InfoSign.cs</code></td></tr>
+                        <tr><td>Ubur-ubur</td><td>Tangkap</td><td>Ubur-ubur berkedip &amp; menjauh saat didekati, bisa "kesetrum", <kbd>E</kbd> menangkap + penghitung</td><td><code>JellyfishCatch.cs</code>, <code>FieldHud.cs</code></td></tr>
+                        <tr><td>Karang, anemon, bunga, rumput</td><td>Sentuh / petik / tiup arus</td><td>Squash &amp; stretch, bunga dipetik lalu tumbuh lagi, rumput bergoyang kuat + gelembung</td><td><code>PokeReact.cs</code>, <code>GrassGust.cs</code></td></tr>
+                        <tr><td>Flying Dutchman</td><td>Event malam</td><td>Saat malam, <kbd>E</kbd> memunculkan asap VFX dari tanah lalu kapal hantu naik</td><td><code>DutchmanSpawner.cs</code></td></tr>
+                        <tr><td>Siang ↔ malam</td><td>Ganti lighting</td><td>Lihat poin 4</td><td><code>DayNightController.cs</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= 6. SHADER & VFX ================= -->
+        <section class="req-block" id="ketentuan-6">
+            <div class="req-head">
+                <div class="req-num">6</div>
+                <div>
+                    <h2>Shader Graph dan VFX</h2>
+                    <p>Tiga custom Shader Graph dengan parameter ter-expose, partikel ambient dan burst, plus VFX Graph asap.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> minimal 2 Shader Graph dengan parameter ter-expose, minimal 2 particle effect (ambient + burst), minimal satu shader/VFX terhubung interaksi.</div>
+
+            <div class="grid-3">
+                <div class="info-card">
+                    <h3>🌊 SG_EmissionPulse</h3>
+                    <p>Emission berdenyut: <code>Time × PulseSpeed → Sine → Remap(PulseMin..1) → Lerp</code> ke <code>EmissionColor</code>.</p>
+                    <p>Expose: <code>_BaseColor</code>, <code>_EmissionColor</code>, <code>_PulseSpeed</code>, <code>_PulseMin</code>, <code>_Smoothness</code>.</p>
+                    <div class="where"><code>_BikiniBottom/Shaders/SG_EmissionPulse.shadergraph</code>, dipakai permukaan air mancur. <b>Terhubung interaksi</b>: <code>FountainMachine</code> mengubah warna &amp; kecepatan via MaterialPropertyBlock.</div>
+                </div>
+                <div class="info-card">
+                    <h3>🌿 SG_SeaweedWave</h3>
+                    <p>Vertex wave: posisi object di-<code>Split</code>, sumbu X digeser <code>Sine(Time × WaveSpeed + y × WaveFrequency) × WaveAmplitude × y</code> sehingga pangkal diam dan ujung rumput laut melambai.</p>
+                    <p>Expose: <code>_WaveAmplitude</code>, <code>_WaveFrequency</code>, <code>_WaveSpeed</code>, <code>_BaseColor</code>, <code>_Smoothness</code>.</p>
+                    <div class="where"><code>SG_SeaweedWave.shadergraph</code> → material <code>M_Seaweed</code>, <code>TD_RumputLaut</code>.</div>
+                </div>
+                <div class="info-card">
+                    <h3>💨 smoke (Voronoi + Fresnel)</h3>
+                    <p>Voronoi yang dianimasikan waktu dikalikan Fresnel untuk tepi asap lembut, dengan alpha clip.</p>
+                    <p>Expose: <code>_Color</code>, <code>_VoronoiScale</code>, <code>_VoronoiSpeed</code>, <code>_FresnelPower</code>, <code>_AlphaClip</code>.</p>
+                    <div class="where"><code>Assets/Texture/smoke.shadergraph</code>, dipakai mesh di <code>VFX_StylizedSmoke.vfx</code>.</div>
+                </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 20px;">
+                <table class="eas-table">
+                    <thead><tr><th>Efek</th><th>Tipe</th><th>Pemicu</th><th>Objek</th></tr></thead>
+                    <tbody>
+                        <tr><td>Gelembung ambient naik di dalam &amp; luar kubah</td><td><span class="chip cyan">Ambient / continuous</span></td><td>Selalu jalan</td><td><code>VFX_GelembungAmbient</code>, <code>VFX_Gelembung</code></td></tr>
+                        <tr><td>Semprotan air mancur</td><td><span class="chip cyan">Continuous</span></td><td>Aktif saat mesin air mancur ON</td><td><code>VFX_SemprotanAirMancur</code></td></tr>
+                        <tr><td>Burst gelembung/kilau saat interaksi</td><td><span class="chip pink">Event / burst</span></td><td><kbd>E</kbd> pada sakelar, pintu, roda, air mancur, jendela, masuk/keluar</td><td><code>VFX_Burst_*</code> (9 sistem)</td></tr>
+                        <tr><td>Kilau pink ubur-ubur tertangkap</td><td><span class="chip pink">Event / burst</span></td><td><code>burst.Emit(40)</code> saat ditangkap</td><td><code>VFX_KilauPink</code></td></tr>
+                        <tr><td>Asap Flying Dutchman (VFX Graph)</td><td><span class="chip purple">Event</span></td><td><kbd>E</kbd> saat malam</td><td><code>VFX_StylizedSmoke</code> + <code>DutchmanManager</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= 7. POST-PROCESSING ================= -->
+        <section class="req-block" id="ketentuan-7">
+            <div class="req-head">
+                <div class="req-num">7</div>
+                <div>
+                    <h2>Post-processing dan Kamera</h2>
+                    <p>Global Volume dengan override yang dijaga tetap terbaca, plus volume Depth of Field terpisah dan lima kamera shot.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> Global Volume, Tonemapping + Color Adjustments + Bloom terkontrol, AO &amp; DoF bila mendukung, sudut kamera menarik, hasil akhir tetap terbaca.</div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>🎛️ Override aktif</h3>
+                    <ul>
+                        <li><b>Tonemapping</b> mode <i>Neutral</i> — menjaga highlight lampu &amp; kaca kubah tidak pecah tanpa menggeser warna laut.</li>
+                        <li><b>Color Adjustments</b> — Post Exposure 0.15, Contrast 10, Saturation 12 agar nuansa laut tidak pucat.</li>
+                        <li><b>Bloom</b> — Threshold 1, Intensity 0.5, Scatter 0.5 sehingga hanya emission HDR (lampu, air mancur, ubur-ubur) yang bercahaya. Diuji A/B (0.3 vs 2.0) dengan <kbd>8</kbd>.</li>
+                        <li><b>Vignette</b> 0.2 untuk fokus ke tengah. Motion Blur sengaja dinonaktifkan.</li>
+                        <li><b>Ambient Occlusion</b> — Renderer Feature <i>Screen Space Ambient Occlusion</i> di <code>PC_Renderer</code>, membuat kontak objek dengan tanah terbaca.</li>
+                        <li><b>Depth of Field</b> Gaussian (start 56, end 224) — volume terpisah <code>PP_Final_DoF</code>, dinyalakan <kbd>F</kbd> untuk shot sinematik.</li>
+                    </ul>
+                    <div class="where"><code>Global Volume</code> (priority 0) → profil <code>Assets/Settings/SampleSceneProfile.asset</code>; volume DoF (priority 1) → <code>PP_Final_DoF.asset</code>; <code>ViewControls.cs</code> untuk <kbd>P</kbd>/<kbd>F</kbd>.</div>
+                </div>
+                <div class="info-card">
+                    <h3>🎥 Sudut kamera</h3>
+                    <ul>
+                        <li><kbd>2</kbd> <code>Shot_Luar</code> — kubah dari luar dengan rumput laut di foreground.</li>
+                        <li><kbd>3</kbd> <code>Shot_DalamKubah</code> — lampu taman, pohon, dan rumah pohon.</li>
+                        <li><kbd>4</kbd> <code>Shot_PintuPohon</code> — pintu terbuka, interior terlihat.</li>
+                        <li><kbd>5</kbd> <code>Shot_Interior</code> — kamar Sandy dengan lampu hangat.</li>
+                        <li><kbd>6</kbd> <code>Shot_JellyfishFields</code> — padang ubur-ubur.</li>
+                    </ul>
+                    <p style="margin-top: 10px;">Tombol <kbd>P</kbd> mematikan post-processing di sudut kamera yang sama untuk membandingkan before/after.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. OPTIMASI ================= -->
+        <section class="req-block" id="ketentuan-8">
+            <div class="req-head">
+                <div class="req-num">8</div>
+                <div>
+                    <h2>Optimasi dan Evaluasi</h2>
+                    <p>Target <b>PC Windows (laptop GPU kelas menengah), 1920×1080, 60 FPS (16.7 ms)</b>. Optimasi bisa di-toggle saat Play supaya perbandingan dilakukan pada posisi kamera &amp; kondisi yang sama.</p>
+                </div>
+            </div>
+            <div class="quote-req"><b>Ketentuan dosen:</b> target perangkat &amp; FPS, ukur dengan Stats &amp; Profiler, minimal 4 tindakan optimasi, bandingkan sebelum–sesudah pada kondisi sebanding, laporkan FPS/frame time + statistik rendering + dampak visual.</div>
+
+            <div class="table-wrap">
+                <table class="eas-table">
+                    <thead><tr><th>#</th><th>Tindakan</th><th>Sebelum (O = OFF)</th><th>Sesudah (O = ON)</th><th>Dampak visual</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td><b>LOD</b> pohon Treedome (<code>Pohon_LOD</code>, LOD1 batang &amp; daun)</td><td><code>lodBias = 100</code> (selalu LOD0)</td><td><code>lodBias = 1</code></td><td>Tidak terlihat dari jarak normal</td></tr>
+                        <tr><td>2</td><td><b>Culling interior</b> rumah pohon</td><td>Interior selalu aktif</td><td>Aktif hanya saat pemain di dalam / portal terlihat</td><td>Tidak ada</td></tr>
+                        <tr><td>3</td><td><b>Shadow</b>: jarak &amp; cascade, bayangan lampu kecil</td><td>100 m, 4 cascade, lampu kecil soft shadow</td><td>40 m, 2 cascade, lampu kecil tanpa bayangan</td><td>Bayangan jauh sedikit lebih kasar</td></tr>
+                        <tr><td>4</td><td><b>SRP Batcher</b></td><td>OFF</td><td>ON (SetPass calls turun)</td><td>Tidak ada</td></tr>
+                        <tr><td>5</td><td><b>GPU Instancing</b> rumput (<code>GrassField.cs</code>, <code>Graphics.RenderMeshInstanced</code> per sel grid + culling sel)</td><td colspan="2">Permanen: ribuan rumpun tanpa GameObject, rumput tidak meng-cast shadow</td><td>Rumput tetap padat</td></tr>
+                        <tr><td>6</td><td><b>Texture compression + mipmaps + max size</b>, material dipakai ulang, reflection probe <i>Via Scripting</i></td><td colspan="2">Permanen (import settings, 53 tekstur terkompresi)</td><td>Tidak terlihat pada 1080p</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>📏 Cara mengukur</h3>
+                    <ul>
+                        <li><code>PerformanceHUD.cs</code> (<kbd>F1</kbd>): FPS, frame time, frame terburuk, Batches, SetPass, Segitiga, Shadow casters — dibaca lewat <code>ProfilerRecorder</code> (counter yang sama dengan jendela Stats/Profiler, jalan juga di build).</li>
+                        <li><kbd>B</kbd> merekam benchmark 10 detik → Console + <code>benchmark_treedome.csv</code> di <code>Application.persistentDataPath</code> (kolom: kondisi, kamera, resolusi, suasana, fps, ms, batches, setpass, segitiga).</li>
+                        <li>Prosedur: pilih kamera shot yang sama (mis. <kbd>3</kbd>), suasana sama, resolusi sama → <kbd>O</kbd> OFF → <kbd>B</kbd>, lalu <kbd>O</kbd> ON → <kbd>B</kbd>. Cocokkan dengan Game view <b>Stats</b> dan <b>Window → Analysis → Profiler</b>.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>📊 Hasil benchmark</h3>
+                    <div class="table-wrap" style="background: transparent; border: none;">
+                        <table class="eas-table" style="min-width: 0;">
+                            <thead><tr><th>Metrik</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+                            <tbody id="benchBody">
+                                <tr><td>FPS rata-rata</td><td>–</td><td>–</td></tr>
+                                <tr><td>Frame time (ms)</td><td>–</td><td>–</td></tr>
+                                <tr><td>Batches</td><td>–</td><td>–</td></tr>
+                                <tr><td>SetPass calls</td><td>–</td><td>–</td></tr>
+                                <tr><td>Segitiga</td><td>–</td><td>–</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.82rem; color: var(--muted);">Diisi dari file <code>benchmark_treedome.csv</code> hasil tombol <kbd>B</kbd> pada build.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. LUARAN ================= -->
+        <section class="req-block" id="ketentuan-9">
+            <div class="req-head">
+                <div class="req-num">9</div>
+                <div>
+                    <h2>Luaran dan Pengumpulan</h2>
+                    <p>Checklist luaran sesuai ketentuan pengumpulan Moodle &amp; myITS Classroom.</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>📦 Repository Unity</h3>
+                    <ul>
+                        <li>Sertakan <code>Assets/</code>, <code>Packages/</code>, <code>ProjectSettings/</code> beserta file <code>.meta</code>.</li>
+                        <li>Jangan sertakan <code>Library/</code>, <code>Temp/</code>, <code>Logs/</code>, <code>UserSettings/</code> (sudah diatur di <code>.gitignore</code>).</li>
+                        <li>README: identitas &amp; kontribusi, konsep, kontrol, versi Unity (6000.6.11f1), cara menjalankan (buka folder di Unity Hub → <code>Assets/Scenes/SampleScene.unity</code> → Play), penjelasan teknis, perbandingan performa, lisensi aset.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🎬 Build, video &amp; screenshot</h3>
+                    <ul>
+                        <li>Build Windows (Build Profiles → Windows, Intel 64-bit) → unggah dan tautkan di README.</li>
+                        <li>Video demo 3–5 menit: eksplorasi, semua interaksi, siang ↔ malam, Shader Graph, VFX, dan HUD optimasi <kbd>O</kbd>/<kbd>B</kbd>. Uji tautan di mode incognito.</li>
+                        <li>Screenshot: shot terbaik scene, Shader Graph, bukti profiling (lihat galeri di bawah).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GALERI ================= -->
+        <section class="req-block" id="galeri">
+            <div class="req-head">
+                <div class="req-num">📸</div>
+                <div>
+                    <h2>Galeri Screenshot</h2>
+                    <p>Slot screenshot pendukung (tampilan scene, Shader Graph, bukti profiling). Simpan gambar dengan nama file yang tertera ke <code>EAS/assets/img/</code>, otomatis muncul di sini. Klik gambar untuk memperbesar.</p>
+                </div>
+            </div>
+            <div class="gallery">
+                <figure class="shot" data-full="assets/img/scene_kota.jpg"><img src="assets/img/scene_kota.jpg" alt="Kawasan kota Bikini Bottom" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Kawasan kota Bikini Bottom</b><span>Jalan pasir, rumah Nanas, Squidward, Patrick, Krusty Krab, Chum Bucket.</span><code>EAS/assets/img/scene_kota.jpg</code></div><figcaption><b>Kawasan kota Bikini Bottom</b> — Jalan pasir, rumah Nanas, Squidward, Patrick, Krusty Krab, Chum Bucket.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/scene_dalam_kubah.jpg"><img src="assets/img/scene_dalam_kubah.jpg" alt="Dalam kubah Treedome" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Dalam kubah Treedome</b><span>Pohon, rumah pohon, lampu taman, meja piknik, air mancur.</span><code>EAS/assets/img/scene_dalam_kubah.jpg</code></div><figcaption><b>Dalam kubah Treedome</b> — Pohon, rumah pohon, lampu taman, meja piknik, air mancur.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/scene_interior.jpg"><img src="assets/img/scene_interior.jpg" alt="Interior rumah pohon" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Interior rumah pohon</b><span>Kamar Sandy: lantai papan, kasur, lampu hangat.</span><code>EAS/assets/img/scene_interior.jpg</code></div><figcaption><b>Interior rumah pohon</b> — Kamar Sandy: lantai papan, kasur, lampu hangat.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/scene_jellyfish_fields.jpg"><img src="assets/img/scene_jellyfish_fields.jpg" alt="Jellyfish Fields" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Jellyfish Fields</b><span>Bukit, karang, ubur-ubur, papan Jellyfish Fields.</span><code>EAS/assets/img/scene_jellyfish_fields.jpg</code></div><figcaption><b>Jellyfish Fields</b> — Bukit, karang, ubur-ubur, papan Jellyfish Fields.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/interaksi_hud.jpg"><img src="assets/img/interaksi_hud.jpg" alt="Petunjuk kontrol &amp; indikator [E]" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Petunjuk kontrol &amp; indikator [E]</b><span>Saat Play: panel kontrol (H) + teks [E] ketika melihat objek interaktif.</span><code>EAS/assets/img/interaksi_hud.jpg</code></div><figcaption><b>Petunjuk kontrol &amp; indikator [E]</b> — Saat Play: panel kontrol (H) + teks [E] ketika melihat objek interaktif.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/interaksi_pintu.jpg"><img src="assets/img/interaksi_pintu.jpg" alt="Interaksi pintu" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Interaksi pintu</b><span>Pintu pohon / airlock terbuka, interior terlihat lewat pintu.</span><code>EAS/assets/img/interaksi_pintu.jpg</code></div><figcaption><b>Interaksi pintu</b> — Pintu pohon / airlock terbuka, interior terlihat lewat pintu.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/vfx_airmancur.jpg"><img src="assets/img/vfx_airmancur.jpg" alt="Shader + VFX air mancur" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Shader + VFX air mancur</b><span>Air mancur ON: semprotan partikel + emission pulse + spot light.</span><code>EAS/assets/img/vfx_airmancur.jpg</code></div><figcaption><b>Shader + VFX air mancur</b> — Air mancur ON: semprotan partikel + emission pulse + spot light.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/vfx_dutchman.jpg"><img src="assets/img/vfx_dutchman.jpg" alt="VFX asap Flying Dutchman" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>VFX asap Flying Dutchman</b><span>Malam, tekan E: asap VFX Graph + kapal muncul.</span><code>EAS/assets/img/vfx_dutchman.jpg</code></div><figcaption><b>VFX asap Flying Dutchman</b> — Malam, tekan E: asap VFX Graph + kapal muncul.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/editor_scene_hierarchy.jpg"><img src="assets/img/editor_scene_hierarchy.jpg" alt="Editor: Scene + Hierarchy" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Editor: Scene + Hierarchy</b><span>Scene view seluruh area dengan Hierarchy terlihat.</span><code>EAS/assets/img/editor_scene_hierarchy.jpg</code></div><figcaption><b>Editor: Scene + Hierarchy</b> — Scene view seluruh area dengan Hierarchy terlihat.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/editor_global_volume.jpg"><img src="assets/img/editor_global_volume.jpg" alt="Editor: Global Volume" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Editor: Global Volume</b><span>Inspector Global Volume: Tonemapping, Color Adjustments, Bloom, Vignette.</span><code>EAS/assets/img/editor_global_volume.jpg</code></div><figcaption><b>Editor: Global Volume</b> — Inspector Global Volume: Tonemapping, Color Adjustments, Bloom, Vignette.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/editor_lighting.jpg"><img src="assets/img/editor_lighting.jpg" alt="Editor: Lighting window" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Editor: Lighting window</b><span>Window → Rendering → Lighting (Baked GI, Mixed Lighting Shadowmask).</span><code>EAS/assets/img/editor_lighting.jpg</code></div><figcaption><b>Editor: Lighting window</b> — Window → Rendering → Lighting (Baked GI, Mixed Lighting Shadowmask).</figcaption></figure>
+                <figure class="shot" data-full="assets/img/shadergraph_emissionpulse.jpg"><img src="assets/img/shadergraph_emissionpulse.jpg" alt="Shader Graph: SG_EmissionPulse" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Shader Graph: SG_EmissionPulse</b><span>Graph lengkap + Blackboard (EmissionColor, PulseSpeed, PulseMin).</span><code>EAS/assets/img/shadergraph_emissionpulse.jpg</code></div><figcaption><b>Shader Graph: SG_EmissionPulse</b> — Graph lengkap + Blackboard (EmissionColor, PulseSpeed, PulseMin).</figcaption></figure>
+                <figure class="shot" data-full="assets/img/shadergraph_seaweedwave.jpg"><img src="assets/img/shadergraph_seaweedwave.jpg" alt="Shader Graph: SG_SeaweedWave" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Shader Graph: SG_SeaweedWave</b><span>Graph vertex wave + Blackboard (WaveAmplitude, WaveFrequency, WaveSpeed).</span><code>EAS/assets/img/shadergraph_seaweedwave.jpg</code></div><figcaption><b>Shader Graph: SG_SeaweedWave</b> — Graph vertex wave + Blackboard (WaveAmplitude, WaveFrequency, WaveSpeed).</figcaption></figure>
+                <figure class="shot" data-full="assets/img/shadergraph_smoke.jpg"><img src="assets/img/shadergraph_smoke.jpg" alt="Shader Graph: smoke" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Shader Graph: smoke</b><span>Voronoi + Fresnel untuk asap VFX.</span><code>EAS/assets/img/shadergraph_smoke.jpg</code></div><figcaption><b>Shader Graph: smoke</b> — Voronoi + Fresnel untuk asap VFX.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/profiling_sebelum.jpg"><img src="assets/img/profiling_sebelum.jpg" alt="Profiling SEBELUM optimasi" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Profiling SEBELUM optimasi</b><span>Play, tekan O (OFF) → Stats + panel FPS (F1). Posisi kamera tetap.</span><code>EAS/assets/img/profiling_sebelum.jpg</code></div><figcaption><b>Profiling SEBELUM optimasi</b> — Play, tekan O (OFF) → Stats + panel FPS (F1). Posisi kamera tetap.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/profiling_sesudah.jpg"><img src="assets/img/profiling_sesudah.jpg" alt="Profiling SESUDAH optimasi" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Profiling SESUDAH optimasi</b><span>Posisi kamera sama, tekan O (ON) → Stats + panel FPS.</span><code>EAS/assets/img/profiling_sesudah.jpg</code></div><figcaption><b>Profiling SESUDAH optimasi</b> — Posisi kamera sama, tekan O (ON) → Stats + panel FPS.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/profiler_window.jpg"><img src="assets/img/profiler_window.jpg" alt="Unity Profiler" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Unity Profiler</b><span>Window → Analysis → Profiler: CPU/GPU frame time saat Play.</span><code>EAS/assets/img/profiler_window.jpg</code></div><figcaption><b>Unity Profiler</b> — Window → Analysis → Profiler: CPU/GPU frame time saat Play.</figcaption></figure>
+                <figure class="shot" data-full="assets/img/blender_model.jpg"><img src="assets/img/blender_model.jpg" alt="Model buatan sendiri (Blender)" loading="lazy"><div class="ph"><span class="ph-icon">📸</span><b>Model buatan sendiri (Blender)</b><span>Viewport Blender aset buatan kelompok (karang, rumput, interior).</span><code>EAS/assets/img/blender_model.jpg</code></div><figcaption><b>Model buatan sendiri (Blender)</b> — Viewport Blender aset buatan kelompok (karang, rumput, interior).</figcaption></figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="eas-footer">
+        <p>Interactive Computer Graphics Laboratory • Teknik Informatika ITS</p>
+        <p>© 2026 Kelompok Grafika Komputer A — Maleka Ghaniya &amp; Jahhaza Assiqooyah Nurul Hidayah</p>
+    </footer>
+
+    <button id="backToTop" aria-label="Kembali ke atas">↑</button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <img id="lightboxImg" alt="">
+        <p id="lightboxCap"></p>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+            document.getElementById('navbar').classList.toggle('scrolled', winScroll > 40);
+            document.getElementById('backToTop').classList.toggle('visible', winScroll > 250);
+        });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        document.querySelectorAll('figure.shot img').forEach(img => {
+            const mark = () => img.closest('figure').classList.add('missing');
+            if (img.complete && img.naturalWidth === 0) mark();
+            img.addEventListener('error', mark);
+        });
+
+        const lb = document.getElementById('lightbox');
+        document.querySelectorAll('figure[data-full]').forEach(fig => {
+            fig.addEventListener('click', () => {
+                if (fig.classList.contains('missing')) return;
+                document.getElementById('lightboxImg').src = fig.dataset.full;
+                const cap = fig.querySelector('figcaption');
+                document.getElementById('lightboxCap').textContent = cap ? cap.textContent : (fig.querySelector('img').alt || '');
+                lb.classList.add('open');
+            });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    </script>
+</body>
+
+</html>
